@@ -6,7 +6,10 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSiteData } from "@/lib/useSiteData";
 import { useLanguage } from "@/lib/LanguageContext";
+import dynamic from "next/dynamic";
 import InteractiveParticles from "./InteractiveParticles";
+
+const Hero3D = dynamic(() => import("./Hero3D"), { ssr: false });
 import {
   FiArrowDown,
   FiArrowRight,
@@ -191,13 +194,21 @@ export default function Hero() {
 
           {/* Avatar & Floating Badges */}
           <div className="w-full lg:w-5/12 flex justify-center relative py-6">
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-92 lg:h-92">
+            <div className="relative mb-56 lg:mb-0 w-64 h-64 sm:w-80 sm:h-80 lg:w-92 lg:h-92">
               
+              {/* 3D orbit scene behind the avatar */}
+              <div
+                className="absolute -inset-24 sm:-inset-28 lg:-inset-32 z-0 pointer-events-none"
+                aria-hidden="true"
+              >
+                <Hero3D />
+              </div>
+
               {/* Outer pulsing neon glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-teal-500/25 via-cyan-500/20 to-blue-500/25 rounded-full blur-2xl animate-pulse pointer-events-none" />
 
               {/* Radiant Gradient Border Ring */}
-              <div className="relative p-1 rounded-full bg-gradient-to-tr from-teal-400 via-cyan-500 to-emerald-400 shadow-[0_0_50px_rgba(20,184,166,0.35)] w-full h-full">
+              <div className="relative z-10 p-1 rounded-full bg-gradient-to-tr from-teal-400 via-cyan-500 to-emerald-400 shadow-[0_0_50px_rgba(20,184,166,0.35)] w-full h-full">
                 {/* Main Avatar Circular Frame */}
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-[#070b14] border-2 border-[#0d1627] group">
                   <Image
@@ -213,11 +224,12 @@ export default function Hero() {
                 </div>
               </div>
 
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-14 w-max max-w-[92vw] flex flex-col items-center gap-4 lg:contents">
               {/* Floating Glassmorphism Badge 1: Top-Right (2 o'clock, clean of face) */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-1 -right-2 sm:top-2 sm:-right-6 bg-gray-950/90 backdrop-blur-xl px-3.5 py-2 rounded-2xl border border-teal-500/35 shadow-2xl shadow-teal-500/10 flex items-center gap-2.5 z-20"
+                className="max-lg:static max-lg:translate-x-0 max-lg:translate-y-0 max-lg:inset-auto absolute top-1 lg:top-2 lg:-right-6 bg-gray-950/90 backdrop-blur-xl px-3.5 py-2 rounded-2xl border border-teal-500/35 shadow-2xl shadow-teal-500/10 flex items-center gap-2.5 z-20"
               >
                 <div className="p-1.5 rounded-xl bg-teal-500/15 text-teal-400">
                   <FiZap className="text-sm" />
@@ -232,7 +244,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                className="absolute top-1/2 -translate-y-1/2 -right-3 sm:-right-8 bg-gray-950/90 backdrop-blur-xl px-3.5 py-2 rounded-2xl border border-cyan-500/35 shadow-2xl shadow-cyan-500/10 flex items-center gap-2.5 z-20"
+                className="max-lg:static max-lg:translate-x-0 max-lg:translate-y-0 max-lg:inset-auto absolute top-1/2 -translate-y-1/2 lg:-right-8 bg-gray-950/90 backdrop-blur-xl px-3.5 py-2 rounded-2xl border border-cyan-500/35 shadow-2xl shadow-cyan-500/10 flex items-center gap-2.5 z-20"
               >
                 <div className="p-1.5 rounded-xl bg-cyan-500/15 text-cyan-400">
                   <FiShield className="text-sm" />
@@ -247,7 +259,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-                className="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-gray-950/95 backdrop-blur-xl px-4 py-2 rounded-full border border-gray-700/80 shadow-2xl shadow-black/80 flex items-center gap-2.5 z-20 whitespace-nowrap"
+                className="max-lg:static max-lg:translate-x-0 max-lg:translate-y-0 max-lg:inset-auto absolute -bottom-5 left-1/2 -translate-x-1/2 bg-gray-950/95 backdrop-blur-xl px-4 py-2 rounded-full border border-gray-700/80 shadow-2xl shadow-black/80 flex items-center gap-2.5 z-20 whitespace-nowrap"
               >
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -257,6 +269,7 @@ export default function Hero() {
                   {dict.hero.badge}
                 </span>
               </motion.div>
+              </div>
             </div>
           </div>
         </div>
