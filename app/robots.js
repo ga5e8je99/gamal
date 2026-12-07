@@ -5,7 +5,6 @@ export default function robots() {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: "https://gamalahmed.dev/sitemap.xml",
+    sitemap: "https://gamal-iota.vercel.app/sitemap.xml",
   };
 }
-
