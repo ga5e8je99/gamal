@@ -25,7 +25,7 @@ const sacramento = localFont({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://gamalahmed.dev"),
+  metadataBase: new URL("https://gamal-iota.vercel.app"),
   title: {
     default: "Gamal Ahmed | Full-Stack Web Developer",
     template: "%s | Gamal Ahmed",
@@ -44,10 +44,10 @@ export const metadata = {
     "Web Development",
     "Portfolio",
   ],
-  authors: [{ name: "Gamal Ahmed", url: "https://gamalahmed.dev" }],
+  authors: [{ name: "Gamal Ahmed", url: "https://gamal-iota.vercel.app" }],
   creator: "Gamal Ahmed",
   alternates: {
-    canonical: "https://gamalahmed.dev",
+    canonical: "https://gamal-iota.vercel.app",
   },
   icons: {
     icon: [
@@ -62,7 +62,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://gamalahmed.dev",
+    url: "https://gamal-iota.vercel.app",
     title: "Gamal Ahmed | Full-Stack Web Developer",
     description:
       "Full-Stack Web Developer specializing in Next.js, React, Node.js, and scalable web architectures.",
@@ -104,8 +104,8 @@ const personJsonLd = {
   "@type": "Person",
   name: "Gamal Ahmed",
   jobTitle: "Full-Stack Web Developer",
-  url: "https://gamalahmed.dev",
-  image: "https://gamalahmed.dev/gamalImage.webp",
+  url: "https://gamal-iota.vercel.app",
+  image: "https://gamal-iota.vercel.app/gamalImage.webp",
   sameAs: ["https://github.com/ga5e8je99"],
   knowsAbout: [
     "JavaScript",
