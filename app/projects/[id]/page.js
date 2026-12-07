@@ -34,12 +34,12 @@ export async function generateMetadata({ params }) {
     title,
     description,
     alternates: {
-      canonical: `https://gamalahmed.dev/projects/${project.slug || project.id}`
+      canonical: `https://gamal-iota.vercel.app/projects/${project.slug || project.id}`
     },
     openGraph: {
       title,
       description,
-      url: `https://gamalahmed.dev/projects/${project.slug || project.id}`,
+      url: `https://gamal-iota.vercel.app/projects/${project.slug || project.id}`,
       type: "article",
       images: [
         {
@@ -85,4 +85,3 @@ export default async function ProjectPage({ params }) {
     />
   );
 }
-
