@@ -1,7 +1,7 @@
 import { INITIAL_PROJECTS } from "@/lib/siteData";
 
 export default function sitemap() {
-  const baseUrl = "https://gamalahmed.dev";
+  const baseUrl = "https://gamal-iota.vercel.app";
 
   const staticRoutes = [
     {
