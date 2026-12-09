@@ -74,6 +74,11 @@ export default function StoryPage() {
       });
     }, 3000);
 
+    // The hero entrance is pure CSS. Once it has had time to finish, drop the
+    // animation so no element can be stuck at its first keyframe.
+    const page = document.querySelector(".s-page");
+    const settle = window.setTimeout(() => page && page.classList.add("is-settled"), 1800);
+
     const media = document.querySelector(".s-hero__media");
     let frame = 0;
     const onScroll = () => {
@@ -89,6 +94,7 @@ export default function StoryPage() {
     return () => {
       observer.disconnect();
       window.clearTimeout(failsafe);
+      window.clearTimeout(settle);
       window.removeEventListener("hashchange", revealAll);
       window.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);

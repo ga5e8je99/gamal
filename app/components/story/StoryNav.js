@@ -14,16 +14,36 @@ export default function StoryNav() {
   const { language, toggleLanguage } = useLanguage();
   const copy = STORY[language] || STORY.en;
   const [solid, setSolid] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    let frame = 0;
+    const onScroll = () => {
+      setSolid(window.scrollY > 40);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const span = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(span > 0 ? Math.min(1, Math.max(0, window.scrollY / span)) : 0);
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
     <div className={`s-nav${solid ? " is-solid" : ""}`}>
+      <span
+        className="s-nav__progress"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
       <div className="s-nav__bar">
         <a className="s-nav__mark" href="#top" aria-label="Gamal Ahmed">
           GA

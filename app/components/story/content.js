@@ -55,6 +55,8 @@ export const STORY = {
       eyebrow: "Full-Stack Web Developer · Cairo, Egypt",
       titleA: "I build web applications,",
       titleB: "end to end.",
+      intro:
+        "I'm Gamal Ahmed, a full-stack developer in Cairo. Freelance since 2022, I take a product from the first screen to the deployed build: React and Next.js up front, Node and Express behind, PostgreSQL, Prisma or MongoDB holding the data. ERPs, weather globes, food ordering, hiring tools.",
       cta: "See the work",
       avail: "Available for work",
       base: "Cairo, Egypt · works remotely",
@@ -184,6 +186,8 @@ export const STORY = {
       eyebrow: "مطور ويب متكامل · القاهرة، مصر",
       titleA: "أبني تطبيقات الويب",
       titleB: "من أولها لآخرها.",
+      intro:
+        "أنا جمال أحمد، مطور ويب متكامل في القاهرة. أعمل مستقلًا منذ 2022، وأتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وExpress في الخلف، وPostgreSQL وPrisma وMongoDB لقاعدة البيانات. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب الطعام، وأدوات التوظيف.",
       cta: "استكشف أعمالي",
       avail: "متاح للمشاريع الجديدة",
       base: "القاهرة، مصر · أعمل عن بُعد",

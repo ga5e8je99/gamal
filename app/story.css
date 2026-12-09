@@ -1466,3 +1466,155 @@ html[dir="rtl"] .s-footer__bottom {
     letter-spacing: 0.14em;
   }
 }
+
+/* ==========================================================================
+   Motion: an entrance for the hero, a reading-progress hairline, and a little
+   life on hover. All of it is additive: with reduced motion, or with the
+   animations switched off, every element keeps its final, visible state.
+   ========================================================================== */
+
+.s-hero__intro {
+  margin: clamp(16px, 2.4vh, 26px) 0 0;
+  max-width: 52ch;
+  font-size: clamp(0.94rem, 1.02vw, 1.04rem);
+  line-height: 1.7;
+  color: rgba(236, 236, 236, 0.74);
+  text-wrap: pretty;
+}
+
+html[dir="rtl"] .s-hero__intro {
+  max-width: 54ch;
+  font-size: clamp(0.96rem, 1.06vw, 1.08rem);
+  line-height: 1.95;
+  color: rgba(236, 236, 236, 0.76);
+}
+
+@media (max-width: 720px) {
+  .s-hero__intro {
+    max-width: 100%;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  html[dir="rtl"] .s-hero__intro {
+    font-size: 0.98rem;
+    line-height: 1.95;
+  }
+}
+
+.s-nav__progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(94, 201, 164, 0.15) 0%, rgba(94, 201, 164, 0.85) 55%, #6fd9b3 100%);
+  pointer-events: none;
+  transition: transform 0.12s linear;
+}
+
+html[dir="rtl"] .s-nav__progress {
+  transform-origin: 100% 50%;
+}
+
+@keyframes s-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes s-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(94, 201, 164, 0.42);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(94, 201, 164, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(94, 201, 164, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .s-hero__eyebrow,
+  .s-hero__title,
+  .s-hero__intro,
+  .s-hero__actions,
+  .s-card-mini {
+    animation: s-rise 0.85s cubic-bezier(0.2, 0.7, 0, 1) both;
+  }
+
+  .s-hero__eyebrow {
+    animation-delay: 0.04s;
+  }
+
+  .s-hero__title {
+    animation-delay: 0.12s;
+  }
+
+  .s-hero__intro {
+    animation-delay: 0.22s;
+  }
+
+  .s-hero__actions {
+    animation-delay: 0.3s;
+  }
+
+  .s-card-mini {
+    animation-delay: 0.36s;
+  }
+
+  .s-strip {
+    animation: s-fade 0.9s ease both;
+    animation-delay: 0.44s;
+  }
+
+  .s-dot {
+    animation: s-pulse 2.8s ease-out infinite;
+  }
+
+  .s-card {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.7, 0, 1),
+      border-color 0.4s ease,
+      background 0.4s ease;
+  }
+
+  .s-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .s-strip__item {
+    transition: opacity 0.35s ease;
+  }
+
+  .s-strip__rail:hover .s-strip__item:not(:hover) {
+    opacity: 0.55;
+  }
+}
+
+/* Once the entrance has had its time, drop the animation entirely so nothing
+   can be left sitting at its first keyframe. */
+.s-page.is-settled .s-hero__eyebrow,
+.s-page.is-settled .s-hero__title,
+.s-page.is-settled .s-hero__intro,
+.s-page.is-settled .s-hero__actions,
+.s-page.is-settled .s-card-mini,
+.s-page.is-settled .s-strip {
+  animation: none;
+}

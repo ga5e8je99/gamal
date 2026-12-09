@@ -37,6 +37,7 @@ export default function StoryHero() {
             <br />
             {copy.hero.titleB}
           </h1>
+          <p className="s-hero__intro">{copy.hero.intro}</p>
           <div className="s-hero__actions">
             <a className="s-btn" href="#work">
               {copy.hero.cta}
