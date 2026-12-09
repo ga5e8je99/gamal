@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { INITIAL_PROJECTS } from "@/lib/siteData";
-import ProjectDetailClient from "./ProjectDetailClient";
+import ProjectDetailQuiet from "@/app/components/quiet/ProjectDetailQuiet";
 
 export async function generateStaticParams() {
   const params = [];
@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }) {
       : null;
 
   return (
-    <ProjectDetailClient
+    <ProjectDetailQuiet
       project={project}
       prevProject={prevProject}
       nextProject={nextProject}

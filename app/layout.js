@@ -1,7 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
-import CustomCursor from "./components/CustomCursor";
 
 const geistSans = localFont({
   src: "../public/fonts/geist.woff2",
@@ -15,13 +14,6 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   display: "swap",
   fallback: ["monospace"],
-});
-
-const sacramento = localFont({
-  src: "../public/font/Yellowtail-Regular.ttf",
-  variable: "--font-sacramento",
-  display: "swap",
-  fallback: ["cursive"],
 });
 
 export const metadata = {
@@ -123,36 +115,12 @@ const personJsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="notranslate" translate="no" suppressHydrationWarning>
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${sacramento.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <ul className="background" aria-hidden="true">
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-          <li></li>
-        </ul>
-        <LanguageProvider>
-          <CustomCursor />
-          {children}
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
