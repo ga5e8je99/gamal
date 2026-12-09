@@ -38,7 +38,7 @@ export default function Intro() {
                 <i className="dot" />
                 {t("hero.badge", "Available for work")}
               </span>
-              <span>{t("quiet.factYears", "3+ years building for the web")}</span>
+              <span>{t("quiet.factYears", "4+ years building for the web")}</span>
               <span>{t("quiet.factProjects", "20+ projects delivered")}</span>
               <span>{t("quiet.factBase", "Cairo, Egypt · works remotely")}</span>
             </div>

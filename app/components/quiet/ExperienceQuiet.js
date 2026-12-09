@@ -7,16 +7,16 @@ const CONTENT = {
   en: {
     roles: [
       {
-        title: "Lead Full-Stack Architect",
-        org: "Masar ERP",
-        when: "2024 – Present",
-        note: "Multi-tenant ERP: double-entry ledger, inventory with row-level locking, and executive analytics.",
+        title: "Independent / Freelance Full-Stack Developer",
+        org: "Self-employed",
+        when: "Nov 2022 – Present",
+        note: "Client and product work. Lead architect of Masar ERP, a multi-tenant ERP platform, 2024 to now.",
       },
       {
-        title: "Freelance Full-Stack Developer",
-        org: "Self-employed",
-        when: "2020 – Present",
-        note: "Web applications for clients, from first design through deployment.",
+        title: "Web Developer",
+        org: "FXENGIN",
+        when: "Sep 2024 – Jan 2025",
+        note: "Bilingual payment mini app, employee ID card generator, and attendance tooling.",
       },
     ],
     education: [
@@ -31,16 +31,16 @@ const CONTENT = {
   ar: {
     roles: [
       {
-        title: "مهندس معماري ومطور متكامل",
-        org: "نظام مسار ERP",
-        when: "2024 – الآن",
-        note: "نظام ERP متعدد المستأجرين: دفتر أستاذ مزدوج، مخزون بأقفال تزامن، ولوحات تحليلات تنفيذية.",
-      },
-      {
         title: "مطور متكامل مستقل",
         org: "عمل حر",
-        when: "2020 – الآن",
-        note: "تطبيقات ويب للعملاء، من أول تصميم حتى الإطلاق.",
+        when: "نوفمبر 2022 – الآن",
+        note: "أعمال لعملاء ومنتجات. المهندس المعماري الرئيسي لنظام Masar ERP، منصة ERP متعددة المستأجرين، منذ 2024.",
+      },
+      {
+        title: "مطور ويب",
+        org: "FXENGIN",
+        when: "سبتمبر 2024 – يناير 2025",
+        note: "تطبيق دفع ثنائي اللغة، ومولّد بطاقات هوية للموظفين، وأداة حضور وانصراف.",
       },
     ],
     education: [
