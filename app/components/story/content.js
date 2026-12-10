@@ -1,5 +1,5 @@
 // Copy for the narrative (story) home page. Both languages, same facts as the
-// quiet site: 4+ years, 20+ projects, six case studies, no unverified numbers.
+// quiet site: three years, 20+ projects, six case studies, no unverified numbers.
 
 export const ORDER = [
   "masar-erp",
@@ -56,7 +56,7 @@ export const STORY = {
       titleA: "I build web applications,",
       titleB: "end to end.",
       intro:
-        "I'm Gamal Ahmed, a full-stack developer in Cairo. Freelance since 2022, I take a product from the first screen to the deployed build: React and Next.js up front, Node and Express behind, PostgreSQL, Prisma or MongoDB holding the data. ERPs, weather globes, food ordering, hiring tools.",
+        "I'm Gamal Ahmed, a full-stack developer in Cairo. Freelance since 2023, I take a product from the first screen to the deployed build: React and Next.js up front, Node and Express behind, PostgreSQL, Prisma or MongoDB holding the data. ERPs, weather globes, food ordering, hiring tools.",
       cta: "See the work",
       avail: "Available for work",
       base: "Cairo, Egypt · works remotely",
@@ -84,18 +84,18 @@ export const STORY = {
     },
     about: {
       eyebrow: "02 — The person",
-      bandSmall: "four years,",
+      bandSmall: "three years,",
       bandBig: "OF BUILDING",
       title: "How I work",
       bio1:
-        "Hello! I'm Gamal Ahmed, a dedicated Full Stack Developer with over four years of experience in building modern, scalable, and user-friendly web applications.",
+        "Hello! I'm Gamal Ahmed, a dedicated Full Stack Developer with three years of experience in building modern, scalable, and user-friendly web applications.",
       bio2:
         "I started my journey with front-end development, mastering HTML, CSS, JavaScript, and React. With time, I expanded my expertise to back-end technologies such as Node.js, Express.js, and MongoDB, which enabled me to build complete, end-to-end solutions that deliver real value to users.",
       stackFrontend: "Frontend",
       stackBackend: "Backend",
       stackTools: "Tools",
       facts: [
-        { k: "Experience", v: "4+ years building for the web" },
+        { k: "Experience", v: "3 years building for the web" },
         { k: "Delivered", v: "20+ projects" },
         { k: "Based", v: "Cairo, Egypt · works remotely" },
       ],
@@ -110,7 +110,7 @@ export const STORY = {
           org: "Self-employed",
           line:
             "Client and product work. Lead architect of Masar ERP, a multi-tenant ERP platform, Jun – Nov 2026.",
-          period: "Nov 2022 – Present",
+          period: "2023 – Present",
           place: "Remote",
         },
         {
@@ -187,7 +187,7 @@ export const STORY = {
       titleA: "أبني تطبيقات الويب",
       titleB: "من أولها لآخرها.",
       intro:
-        "أنا جمال أحمد، مطور ويب متكامل في القاهرة. أعمل مستقلًا منذ 2022، وأتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وExpress في الخلف، وPostgreSQL وPrisma وMongoDB لقاعدة البيانات. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب الطعام، وأدوات التوظيف.",
+        "أنا جمال أحمد، مطور ويب متكامل في القاهرة. أعمل مستقلًا منذ 2023، وأتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وExpress في الخلف، وPostgreSQL وPrisma وMongoDB لقاعدة البيانات. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب الطعام، وأدوات التوظيف.",
       cta: "استكشف أعمالي",
       avail: "متاح للمشاريع الجديدة",
       base: "القاهرة، مصر · أعمل عن بُعد",
@@ -215,18 +215,18 @@ export const STORY = {
     },
     about: {
       eyebrow: "02 — الشخص",
-      bandSmall: "أربع سنوات،",
+      bandSmall: "ثلاث سنوات،",
       bandBig: "من البناء",
       title: "كيف أعمل",
       bio1:
-        "أهلاً بك! أنا جمال أحمد، مطور برمجيات ويب متكامل (Full-Stack Developer) بخبرة عملية تمتد لأكثر من أربع سنوات في بناء تطبيقات ويب عصرية، سريعة، وسهلة الاستخدام.",
+        "أهلاً بك! أنا جمال أحمد، مطور برمجيات ويب متكامل (Full-Stack Developer) بخبرة عملية تمتد لثلاث سنوات في بناء تطبيقات ويب عصرية، سريعة، وسهلة الاستخدام.",
       bio2:
         "انطلقت مسيرتي بالتركيز على الواجهات الأمامية وإتقان React و Next.js و TypeScript، ومع الوقت طورت خبراتي في الواجهات الخلفية وقواعد البيانات مثل Node.js و Express و MongoDB، مما مكنني من قيادة بناء مشاريع كاملة من الصفر حتى الإطلاق.",
       stackFrontend: "الواجهة الأمامية",
       stackBackend: "الخلفية",
       stackTools: "الأدوات",
       facts: [
-        { k: "الخبرة", v: "أكثر من أربع سنوات في بناء الويب" },
+        { k: "الخبرة", v: "ثلاث سنوات في بناء الويب" },
         { k: "المنجز", v: "أكثر من 20 مشروعًا" },
         { k: "المقر", v: "القاهرة، مصر · أعمل عن بُعد" },
       ],
@@ -241,7 +241,7 @@ export const STORY = {
           org: "عمل حر",
           line:
             "أعمال لعملاء ومنتجات. المهندس المعماري الرئيسي لنظام Masar ERP، منصة ERP متعددة المستأجرين، يونيو – نوفمبر 2026.",
-          period: "نوفمبر 2022 – الآن",
+          period: "2023 – الآن",
           place: "عن بُعد",
         },
         {
