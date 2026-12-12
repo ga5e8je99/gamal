@@ -214,7 +214,7 @@ html[dir="rtl"] .s-eyebrow {
 /* the mark waits for its own drawing to land, then takes over underneath */
 .s-nav__mark[data-intro="on"] {
   opacity: 0;
-  animation: s-nav-mark-in 0.26s ease-out 1.6s both;
+  animation: s-nav-mark-in 0.26s ease-out 1.7s both;
 }
 
 @keyframes s-nav-mark-in {
@@ -2090,8 +2090,8 @@ html[dir="rtl"] .s-chaprail__label {
   background: #0b0c0d;
   pointer-events: none;
   animation:
-    s-veil-out 0.34s ease-out 1.56s forwards,
-    s-logo-hide 0.02s linear 1.9s forwards;
+    s-veil-out 0.34s ease-out 1.66s forwards,
+    s-logo-hide 0.02s linear 2s forwards;
 }
 
 @keyframes s-veil-out {
@@ -2125,7 +2125,7 @@ html[dir="rtl"] .s-chaprail__label {
   transform: translate(-50%, -50%);
   animation:
     s-logo-stage-in 0.16s ease-out both,
-    s-logo-hide 0.02s linear 1.9s forwards;
+    s-logo-hide 0.02s linear 2s forwards;
 }
 
 /* the header measurement arrived too late to animate into: fade out in place */
@@ -2152,13 +2152,13 @@ html[dir="rtl"] .s-chaprail__label {
   stroke-dashoffset: 1;
   filter: drop-shadow(0 0 10px rgba(111, 217, 179, 0.5));
   animation:
-    s-logo-draw 1.3s cubic-bezier(0.4, 0.02, 0.45, 1) 0.08s forwards,
-    s-logo-line-out 0.22s ease-out 1.36s forwards;
+    s-logo-draw 1.4s cubic-bezier(0.4, 0.02, 0.45, 1) 0.08s forwards,
+    s-logo-line-out 0.22s ease-out 1.46s forwards;
 }
 
 .s-logo-stage__art {
   opacity: 0;
-  animation: s-logo-fill 0.45s ease-out 0.95s forwards;
+  animation: s-logo-fill 0.45s ease-out 1.05s forwards;
 }
 
 @keyframes s-logo-stage-in {
