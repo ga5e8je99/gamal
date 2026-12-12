@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { STORY, CONTACT } from "./content";
+import { logoIntroWillPlay } from "./logoIntroState";
 
 const Arrow = ({ size = 13 }) => (
   <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -13,6 +15,7 @@ const Arrow = ({ size = 13 }) => (
 export default function StoryNav() {
   const { language, toggleLanguage } = useLanguage();
   const copy = STORY[language] || STORY.en;
+  const [intro] = useState(() => logoIntroWillPlay());
   const [solid, setSolid] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -45,8 +48,13 @@ export default function StoryNav() {
         aria-hidden="true"
       />
       <div className="s-nav__bar">
-        <a className="s-nav__mark" href="#top" aria-label="Gamal Ahmed">
-          GA
+        <a
+          className="s-nav__mark"
+          href="#top"
+          aria-label="Gamal Ahmed"
+          data-intro={intro ? "on" : undefined}
+        >
+          <Image src="/logo-emblem.webp" alt="" width={384} height={368} sizes="42px" priority />
         </a>
         <nav className="s-nav__links" aria-label="Sections">
           <a href="#work">{copy.nav.work}</a>

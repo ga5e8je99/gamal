@@ -53,10 +53,10 @@ export const STORY = {
     },
     hero: {
       eyebrow: "Full-Stack Software Engineer · Cairo, Egypt",
-      titleA: "Engineering digital products",
-      titleB: "that scale effortlessly.",
+      titleA: "Hi, I'm Gamal —",
+      titleB: "I build and ship web applications.",
       intro:
-        "I'm Gamal Ahmed, a Cairo-based Full-Stack Software Engineer turning complex ideas into fast, reliable web applications. From responsive React and Next.js interfaces to resilient Node.js and PostgreSQL backends, I architect and ship complete production systems.",
+        "Since 2023 I've taken products from the first screen to the deployed build: React and Next.js up front, Node and PostgreSQL behind. ERPs, weather globes, food ordering, hiring tools.",
       cta: "Explore my work",
       avail: "Available for work",
       base: "Cairo, Egypt · works remotely",
@@ -191,10 +191,10 @@ export const STORY = {
     },
     hero: {
       eyebrow: "مهندس برمجيات Full-Stack · القاهرة، مصر",
-      titleA: "أهندس منتجات ويب رقمية",
-      titleB: "سريعة وقابلة للتوسع.",
+      titleA: "أهلاً، أنا جمال —",
+      titleB: "أبني تطبيقات ويب وأنزّلها.",
       intro:
-        "أنا جمال أحمد، مهندس برمجيات Full-Stack من القاهرة، أحوّل الأفكار المعقدة إلى تطبيقات ويب سريعة وموثوقة. من واجهات React و Next.js التفاعلية وحتى خوادم Node.js وقواعد بيانات PostgreSQL، أبني وأُطلق أنظمة متكاملة جاهزة للإنتاج.",
+        "منذ ٢٠٢٣ أتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وPostgreSQL في الخلف. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب طعام، وأدوات توظيف.",
       cta: "استكشف أعمالي",
       avail: "متاح للمشاريع الجديدة",
       base: "القاهرة، مصر · أعمل عن بُعد",
