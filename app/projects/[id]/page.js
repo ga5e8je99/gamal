@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { INITIAL_PROJECTS } from "@/lib/siteData";
 import ProjectDetailQuiet from "@/app/components/quiet/ProjectDetailQuiet";
+import ProjectSwitcher from "@/app/components/projects/ProjectSwitcher";
+import VariantA from "@/app/components/projects/VariantA";
+import VariantB from "@/app/components/projects/VariantB";
+import VariantC from "@/app/components/projects/VariantC";
+import "@/app/project-variants.css";
 
 export async function generateStaticParams() {
   const params = [];
@@ -59,8 +64,10 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ProjectPage({ params }) {
+export default async function ProjectPage({ params, searchParams }) {
   const { id } = await params;
+  const { v } = (await searchParams) || {};
+  const variant = ["a", "b", "c"].includes(v) ? v : null;
   const projectIndex = INITIAL_PROJECTS.findIndex(
     (p) => p.id === id || p.slug === id || (Array.isArray(p.aliases) && p.aliases.includes(id))
   );
@@ -77,11 +84,22 @@ export default async function ProjectPage({ params }) {
       ? INITIAL_PROJECTS[projectIndex + 1]
       : null;
 
+  const props = { project, prevProject, nextProject };
+
+  if (variant) {
+    const Chosen = variant === "a" ? VariantA : variant === "b" ? VariantB : VariantC;
+    return (
+      <>
+        <ProjectSwitcher current={variant} />
+        <Chosen {...props} />
+      </>
+    );
+  }
+
   return (
-    <ProjectDetailQuiet
-      project={project}
-      prevProject={prevProject}
-      nextProject={nextProject}
-    />
+    <>
+      <ProjectSwitcher current={null} />
+      <ProjectDetailQuiet {...props} />
+    </>
   );
 }
