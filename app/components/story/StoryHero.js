@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
 import { STORY, CONTACT } from "./content";
-import HeroLogoMark from "./HeroLogoMark";
 
 const HeroWaves3D = dynamic(() => import("./HeroWaves3D"), {
   ssr: false,
@@ -52,10 +51,7 @@ export default function StoryHero() {
             <span className="s-dot" />
             <span>{copy.hero.avail}</span>
           </span>
-          <div className="s-hero__meta-end">
-            <span className="s-hero__eyebrow-meta">{copy.hero.eyebrow}</span>
-            <HeroLogoMark />
-          </div>
+          <span className="s-hero__eyebrow-meta">{copy.hero.eyebrow}</span>
         </div>
 
         <h1 className="s-hero__title">

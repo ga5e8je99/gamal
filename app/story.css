@@ -204,6 +204,28 @@ html[dir="rtl"] .s-eyebrow {
   color: var(--s-accent);
 }
 
+.s-nav__mark img {
+  width: 62%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(94, 201, 164, 0.22));
+}
+
+/* the mark waits for its own drawing to land, then takes over underneath */
+.s-nav__mark[data-intro="on"] {
+  opacity: 0;
+  animation: s-nav-mark-in 0.26s ease-out 1.2s both;
+}
+
+@keyframes s-nav-mark-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .s-nav__links {
   display: flex;
   align-items: center;
@@ -443,6 +465,7 @@ html[dir="rtl"] .s-hero__eyebrow-meta {
 
 .s-hero__line {
   display: block;
+  text-wrap: balance;
 }
 
 .s-hero__title-accent {
@@ -1645,12 +1668,13 @@ html[dir="rtl"] .s-footer__bottom {
   }
 
   .s-nav__mark {
-    display: none;
+    width: 34px;
+    height: 34px;
   }
 
   .s-nav__links {
-    gap: 12px;
-    padding-inline: 8px;
+    gap: 9px;
+    padding-inline: 6px;
     margin-inline: 0;
   }
 
@@ -2051,206 +2075,132 @@ html[dir="rtl"] .s-chaprail__label {
   }
 }
 
+
 /* ==========================================================================
-   Hero emblem: the real logo, revealed once when the page opens.
-   The plate is the resting state; the reveal is transform/opacity only, runs
-   for ~1.3s, and leaves the mark exactly where it sits.
+   Logo intro: the header mark draws itself on the first paint, then lands in
+   the header where it lives. The outline is traced from public/logo-icon.png,
+   the artwork fills in behind the line, and the plate shrinks onto the mark.
+   Stroke, opacity and transform only; ~1.5s; once per page load.
    ========================================================================== */
 
-.s-hero__meta-end {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.s-hero__emblem {
-  position: relative;
+.s-logo-stage {
+  position: fixed;
+  top: 36%;
+  left: 50%;
+  z-index: 70;
   display: grid;
   place-items: center;
-  width: clamp(48px, 4.8vw, 60px);
-  height: clamp(48px, 4.8vw, 60px);
-  flex: 0 0 auto;
+  width: clamp(148px, 18vw, 196px);
+  height: clamp(148px, 18vw, 196px);
   border-radius: 50%;
-  border: 1px solid rgba(94, 201, 164, 0.26);
-  background: radial-gradient(120% 120% at 32% 18%, rgba(94, 201, 164, 0.16), rgba(11, 15, 14, 0.74) 64%);
+  border: 3.5px solid rgba(94, 201, 164, 0.26);
+  background: radial-gradient(120% 120% at 32% 18%, rgba(30, 58, 48, 0.95), rgba(9, 11, 11, 0.97) 66%);
+  backdrop-filter: blur(18px) saturate(1.05);
   box-shadow:
-    0 16px 34px -26px rgba(94, 201, 164, 0.6),
+    0 30px 70px -30px rgba(0, 0, 0, 0.85),
+    0 0 60px -20px rgba(94, 201, 164, 0.35),
     inset 0 0 0 1px rgba(11, 12, 13, 0.4);
-  isolation: isolate;
-}
-
-.s-hero__emblem-img {
-  position: relative;
-  z-index: 2;
-  width: 64%;
-  height: auto;
-  filter: drop-shadow(0 5px 12px rgba(94, 201, 164, 0.24));
-}
-
-.s-hero__emblem-bloom,
-.s-hero__emblem-ring,
-.s-hero__emblem-sweep {
-  position: absolute;
   pointer-events: none;
   opacity: 0;
+  transform: translate(-50%, -50%);
+  animation:
+    s-logo-stage-in 0.16s ease-out both,
+    s-logo-hide 0.02s linear 1.37s forwards;
 }
 
-.s-hero__emblem-bloom {
-  z-index: 0;
-  inset: -42%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(94, 201, 164, 0.42) 0%, rgba(94, 201, 164, 0.12) 46%, transparent 72%);
-  filter: blur(6px);
+/* the header measurement arrived too late to animate into: fade out in place */
+.s-logo-stage.is-late {
+  animation:
+    s-logo-stage-in 0.16s ease-out both,
+    s-logo-stage-out 0.3s ease-out forwards,
+    s-logo-hide 0.02s linear 0.32s forwards;
 }
 
-.s-hero__emblem-ring {
-  z-index: 1;
-  inset: -1px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(111, 217, 179, 0.05) 40deg,
-    rgba(111, 217, 179, 0.95) 96deg,
-    rgba(111, 217, 179, 0.05) 150deg,
-    transparent 210deg
-  );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+.s-logo-stage__svg {
+  display: block;
+  width: 62%;
+  height: auto;
+  overflow: visible;
 }
 
-.s-hero__emblem-sweep {
-  z-index: 3;
-  inset: 0;
-  border-radius: 50%;
-  /* the glint itself is the only thing that shows: the band sits off the plate
-     at both ends of its travel, so no opacity animation (and no extra layer). */
-  opacity: 1;
-  background-image: linear-gradient(
-    104deg,
-    rgba(236, 255, 247, 0) 38%,
-    rgba(236, 255, 247, 0.5) 50%,
-    rgba(236, 255, 247, 0) 62%
-  );
-  background-repeat: no-repeat;
-  background-size: 200% 100%;
-  background-position: 125% 0;
+.s-logo-stage__line {
+  stroke: #7ee3bd;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 10px rgba(111, 217, 179, 0.5));
+  animation:
+    s-logo-draw 0.92s cubic-bezier(0.45, 0.05, 0.3, 1) 0.06s forwards,
+    s-logo-line-out 0.24s ease-out 0.98s forwards;
 }
 
-html[dir="rtl"] .s-hero__emblem-sweep {
-  background-image: linear-gradient(
-    76deg,
-    rgba(236, 255, 247, 0) 38%,
-    rgba(236, 255, 247, 0.5) 50%,
-    rgba(236, 255, 247, 0) 62%
-  );
-  background-position: -25% 0;
+.s-logo-stage__art {
+  opacity: 0;
+  animation: s-logo-fill 0.42s ease-out 0.6s forwards;
 }
 
-.s-hero__emblem.is-intro .s-hero__emblem-img {
-  animation: s-emblem-draw 1.15s cubic-bezier(0.2, 0.82, 0.2, 1) both;
-}
-
-.s-hero__emblem.is-intro .s-hero__emblem-bloom {
-  animation: s-emblem-bloom 1.25s ease-out 0.06s both;
-}
-
-.s-hero__emblem.is-intro .s-hero__emblem-ring {
-  animation: s-emblem-ring 0.95s cubic-bezier(0.32, 0.72, 0.24, 1) 0.05s both;
-}
-
-.s-hero__emblem.is-intro .s-hero__emblem-sweep {
-  animation: s-emblem-sweep 0.8s cubic-bezier(0.34, 0.68, 0.2, 1) 0.34s both;
-}
-
-html[dir="rtl"] .s-hero__emblem.is-intro .s-hero__emblem-sweep {
-  animation-name: s-emblem-sweep-rtl;
-}
-
-@keyframes s-emblem-draw {
-  0% {
+@keyframes s-logo-stage-in {
+  from {
     opacity: 0;
-    transform: scale(2) rotate(-7deg);
-    filter: blur(10px) drop-shadow(0 5px 12px rgba(94, 201, 164, 0.1));
-    clip-path: circle(0% at 50% 62%);
   }
-  22% {
+  to {
     opacity: 1;
   }
-  60% {
-    opacity: 1;
-    transform: scale(1.03) rotate(0.6deg);
-    filter: blur(0) drop-shadow(0 5px 12px rgba(94, 201, 164, 0.24));
-    clip-path: circle(78% at 50% 50%);
+}
+
+@keyframes s-logo-draw {
+  from {
+    stroke-dashoffset: 1;
   }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-    filter: blur(0) drop-shadow(0 5px 12px rgba(94, 201, 164, 0.24));
-    clip-path: circle(120% at 50% 50%);
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes s-emblem-bloom {
-  0% {
+@keyframes s-logo-fill {
+  from {
     opacity: 0;
-    transform: scale(0.5);
   }
-  26% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.4);
-  }
-}
-
-@keyframes s-emblem-ring {
-  0% {
-    opacity: 0;
-    transform: rotate(-100deg) scale(0.92);
-  }
-  22% {
+  to {
     opacity: 1;
   }
-  78% {
-    opacity: 0.85;
+}
+
+@keyframes s-logo-line-out {
+  from {
+    opacity: 1;
   }
-  100% {
+  to {
     opacity: 0;
-    transform: rotate(260deg) scale(1);
   }
 }
 
-@keyframes s-emblem-sweep {
-  0% {
-    background-position: 125% 0;
+@keyframes s-logo-stage-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
-  100% {
-    background-position: -25% 0;
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
   }
 }
 
-@keyframes s-emblem-sweep-rtl {
-  0% {
-    background-position: -25% 0;
-  }
-  100% {
-    background-position: 125% 0;
+@keyframes s-logo-hide {
+  to {
+    visibility: hidden;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .s-hero__emblem.is-intro .s-hero__emblem-img,
-  .s-hero__emblem.is-intro .s-hero__emblem-bloom,
-  .s-hero__emblem.is-intro .s-hero__emblem-ring,
-  .s-hero__emblem.is-intro .s-hero__emblem-sweep {
-    animation: none;
+  .s-logo-stage {
+    display: none;
   }
 
-  .s-hero__emblem-bloom,
-  .s-hero__emblem-ring,
-  .s-hero__emblem-sweep {
-    display: none;
+  .s-nav__mark[data-intro="on"] {
+    opacity: 1;
+    animation: none;
   }
 }
