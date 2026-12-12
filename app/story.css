@@ -316,6 +316,11 @@ html[dir="rtl"] .s-hero__eyebrow-meta {
 }
 
 .s-hero__title-accent {
+  display: block;
+  /* the typed line is longer than the name above it, so it sets smaller and
+     keeps to one line at desktop width */
+  font-size: 0.56em;
+  line-height: 1.04;
   font-style: italic;
   background: linear-gradient(100deg, #5ec9a4 0%, #9af0d2 55%, #d9f7ec 100%);
   -webkit-background-clip: text;
@@ -333,6 +338,9 @@ html[dir="rtl"] .s-hero__title {
 
 html[dir="rtl"] .s-hero__title-accent {
   font-style: normal;
+  font-size: 0.42em;
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 
 .s-hero__bottom {
@@ -2069,4 +2077,52 @@ html[dir="rtl"] .s-card__typeCat {
   letter-spacing: 0;
   text-transform: none;
   font-size: 11px;
+}
+
+/* Typed headline ---------------------------------------------------------- */
+/* The finished line is always in the box as a hidden ghost, so the block keeps
+   its final height while the text grows and nothing below it jumps. The caret
+   blinks while typing and settles solid when the line is complete. */
+.s-type {
+  display: inline-grid;
+}
+
+.s-type__ghost,
+.s-type__live {
+  grid-area: 1 / 1;
+}
+
+.s-type__ghost {
+  visibility: hidden;
+}
+
+.s-type__caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.78em;
+  margin-inline-start: 0.07em;
+  background: currentColor;
+  transform: translateY(0.06em);
+  animation: s-caret 1.05s steps(1, end) infinite;
+}
+
+.s-type__caret.is-done {
+  animation: none;
+}
+
+@keyframes s-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-type__caret {
+    display: none;
+  }
 }

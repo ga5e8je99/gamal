@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import TypingLine from "./TypingLine";
 import { useLanguage } from "@/lib/LanguageContext";
 import { STORY, CONTACT } from "./content";
 import TechMarquee from "./TechMarquee";
@@ -46,7 +47,9 @@ export default function StoryHero() {
 
         <h1 className="s-hero__title">
           <span className="s-hero__line">{copy.hero.titleA}</span>
-          <span className="s-hero__line s-hero__title-accent">{copy.hero.titleB}</span>
+          <span className="s-hero__line s-hero__title-accent">
+            <TypingLine text={copy.hero.titleB} />
+          </span>
         </h1>
 
         <div className="s-hero__bottom">

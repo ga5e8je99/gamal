@@ -102,7 +102,7 @@ export const STORY = {
     hero: {
       eyebrow: "Full-Stack Software Engineer · Cairo, Egypt",
       titleA: "Hi, I'm Gamal —",
-      titleB: "I build and ship web applications.",
+      titleB: "Software engineer. ERP. IT.",
       intro:
         "Since 2023 I've taken products from the first screen to the deployed build: React and Next.js up front, Node and PostgreSQL behind. ERPs, weather globes, food ordering, hiring tools.",
       cta: "Explore my work",
@@ -242,7 +242,7 @@ export const STORY = {
     hero: {
       eyebrow: "مهندس برمجيات Full-Stack · القاهرة، مصر",
       titleA: "أهلاً، أنا جمال —",
-      titleB: "أبني تطبيقات ويب وأنزّلها.",
+      titleB: "مهندس برمجيات. ERP. IT.",
       intro:
         "منذ ٢٠٢٣ أتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وPostgreSQL في الخلف. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب طعام، وأدوات توظيف.",
       cta: "استكشف أعمالي",
