@@ -196,13 +196,17 @@ export default function StoryWork() {
                           </span>
                         )}
                       </Link>
-                      <div className="s-card__body">
-                        <div className="s-card__top">
-                          <span className="s-card__num">{String(index + 1).padStart(2, "0")}</span>
-                          <span className="s-card__cat">{project.category}</span>
-                        </div>
-                        <h3 className="s-card__title">{shortTitle(project.title)}</h3>
-                        <p className="s-card__blurb">{blurbs[project.slug]}</p>
+                      <div className={`s-card__body${project.image ? " s-card__body--cover" : ""}`}>
+                        {project.image ? null : (
+                          <>
+                            <div className="s-card__top">
+                              <span className="s-card__num">{String(index + 1).padStart(2, "0")}</span>
+                              <span className="s-card__cat">{project.category}</span>
+                            </div>
+                            <h3 className="s-card__title">{shortTitle(project.title)}</h3>
+                            <p className="s-card__blurb">{blurbs[project.slug]}</p>
+                          </>
+                        )}
                         <p className="s-card__stack">{project.technologies.slice(0, 5).join(" · ")}</p>
                         <div className="s-card__links">
                           <a href={project.liveLink} target="_blank" rel="noopener">

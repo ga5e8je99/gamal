@@ -935,6 +935,13 @@ html[dir="rtl"] .s-card__stack {
   font-size: 11.5px;
 }
 
+/* Where the cover already prints the name, the category and the description,
+   the card carries the cover, the stack line and the links, and nothing that
+   would be a second copy of what the image says. */
+.s-card__body--cover .s-card__stack {
+  margin-block-start: 20px;
+}
+
 .s-card__links {
   display: flex;
   flex-wrap: wrap;
