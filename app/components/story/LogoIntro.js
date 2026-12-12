@@ -23,7 +23,7 @@ export default function LogoIntro() {
     const late = () => {
       if (getComputedStyle(stage).visibility !== "hidden") stage.classList.add("is-late");
     };
-    if (!mark || performance.now() > 950) return late();
+    if (!mark || performance.now() > 1400) return late();
     const s = stage.getBoundingClientRect();
     const m = mark.getBoundingClientRect();
     if (!s.width || !m.width) return late();
@@ -39,7 +39,7 @@ export default function LogoIntro() {
       ],
       {
         duration: 340,
-        delay: Math.max(0, 1020 - performance.now()),
+        delay: Math.max(0, 1560 - performance.now()),
         easing: "cubic-bezier(0.4, 0, 0.2, 1)",
         fill: "forwards",
       }
