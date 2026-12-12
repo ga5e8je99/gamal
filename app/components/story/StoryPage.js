@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useAOS } from "./useAOS";
 import { useScroll3D } from "./useScroll3D";
-import StoryNav from "./StoryNav";
+import SiteNav from "@/app/components/site/SiteNav";
 import StoryChapterRail from "./StoryChapterRail";
 import StoryHero from "./StoryHero";
 import StoryWork from "./StoryWork";
@@ -31,7 +31,7 @@ export default function StoryPage() {
 
   return (
     <div className="s-page">
-      <StoryNav />
+      <SiteNav />
       <StoryChapterRail />
       <main className="s-main">
         <StoryHero />

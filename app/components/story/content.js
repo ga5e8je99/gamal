@@ -10,6 +10,30 @@ export const ORDER = [
   "bookstore-platform",
 ];
 
+// The stack the work is actually built on: taken from the six case studies and
+// the CV (TypeScript, React, Next.js, Tailwind, Node, NestJS, Express,
+// PostgreSQL, Prisma, MongoDB, Docker, Three.js/WebGL, Redux, Auth.js, Vercel).
+export const TECH = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "Node.js",
+  "NestJS",
+  "Express",
+  "PostgreSQL",
+  "Prisma",
+  "MongoDB",
+  "Docker",
+  "Three.js",
+  "WebGL",
+  "Redux",
+  "Auth.js",
+  "REST APIs",
+  "Vercel",
+  "Git",
+];
+
 export const BLURBS = {
   en: {
     "masar-erp":
@@ -50,6 +74,8 @@ export const STORY = {
       contact: "Contact",
       cv: "CV",
       lang: "العربية",
+      roleShort: "Full-Stack Engineer",
+      label: "Sections",
     },
     hero: {
       eyebrow: "Full-Stack Software Engineer · Cairo, Egypt",
@@ -188,6 +214,8 @@ export const STORY = {
       contact: "تواصل",
       cv: "السيرة الذاتية",
       lang: "English",
+      roleShort: "مهندس برمجيات",
+      label: "الأقسام",
     },
     hero: {
       eyebrow: "مهندس برمجيات Full-Stack · القاهرة، مصر",

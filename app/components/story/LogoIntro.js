@@ -19,7 +19,7 @@ export default function LogoIntro() {
       document.querySelectorAll(".s-logo-veil, .s-logo-stage").forEach((n) => n.remove());
       return;
     }
-    const mark = document.querySelector(".s-nav__mark");
+    const mark = document.querySelector(".site-nav__mark");
     const late = () => {
       if (getComputedStyle(stage).visibility !== "hidden") stage.classList.add("is-late");
     };

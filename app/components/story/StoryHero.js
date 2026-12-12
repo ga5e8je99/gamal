@@ -1,24 +1,14 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useLanguage } from "@/lib/LanguageContext";
 import { STORY, CONTACT } from "./content";
+import TechMarquee from "./TechMarquee";
 
 const HeroWaves3D = dynamic(() => import("./HeroWaves3D"), {
   ssr: false,
   loading: () => null,
 });
-
-const THUMBS = [
-  "/projectImage/masar-erp.webp",
-  "/profile.webp",
-  "/projectImage/jobMatch.webp",
-  "/projectImage/pizza.webp",
-  "/projectImage/sky.webp",
-];
-
-const TARGETS = ["#work", "#about", "#experience", "#clients", "#contact"];
 
 const Arrow = () => (
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -86,29 +76,7 @@ export default function StoryHero() {
         </div>
       </div>
 
-      <div className="s-strip">
-        <div className="s-strip__rail">
-          {copy.strip.map((item, index) => (
-            <a
-              className="s-strip__item"
-              href={TARGETS[index]}
-              key={item.num}
-              data-aos="vital-blur"
-              data-aos-offset="0"
-              data-aos-delay={String(index * 50)}
-              data-aos-duration="800"
-            >
-              <span className="s-strip__thumb">
-                <Image src={THUMBS[index]} alt="" fill sizes="60px" />
-              </span>
-              <span className="s-strip__meta">
-                <span className="s-strip__num">{item.num}</span>
-                <span className="s-strip__label">{item.label}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
+      <TechMarquee />
     </section>
   );
 }

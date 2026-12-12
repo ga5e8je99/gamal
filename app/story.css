@@ -148,159 +148,6 @@ html[dir="rtl"] .s-eyebrow {
 }
 
 /* ==========================================================================
-   Nav
-   ========================================================================== */
-
-.s-nav {
-  position: fixed;
-  inset-block-start: 18px;
-  inset-inline: 0;
-  z-index: 60;
-  display: flex;
-  justify-content: center;
-  padding-inline: var(--s-pad);
-  pointer-events: none;
-}
-
-.s-nav__bar {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  max-width: 1180px;
-  padding: 6px;
-  border: 1px solid rgba(32, 34, 38, 0.55);
-  border-radius: 999px;
-  background: rgba(11, 12, 13, 0.42);
-  backdrop-filter: blur(12px) saturate(1.05);
-  transition:
-    background 0.5s ease,
-    border-color 0.5s ease;
-}
-
-.s-nav.is-solid .s-nav__bar {
-  background: rgba(11, 12, 13, 0.82);
-  border-color: rgba(32, 34, 38, 0.95);
-}
-
-.s-nav__mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 auto;
-  border: 1px solid rgba(236, 236, 236, 0.16);
-  border-radius: 50%;
-  font-family: var(--s-serif);
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  color: var(--s-ink);
-  transition: border-color 0.3s ease, color 0.3s ease;
-}
-
-.s-nav__mark:hover {
-  border-color: var(--s-accent);
-  color: var(--s-accent);
-}
-
-.s-nav__mark img {
-  width: 62%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 4px 10px rgba(94, 201, 164, 0.22));
-}
-
-/* the mark waits for its own drawing to land, then takes over underneath */
-.s-nav__mark[data-intro="on"] {
-  opacity: 0;
-  animation: s-nav-mark-in 0.26s ease-out 1.7s both;
-}
-
-@keyframes s-nav-mark-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.s-nav__links {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2.2vw, 34px);
-  margin-inline: auto;
-  padding-inline: clamp(10px, 2vw, 26px);
-}
-
-.s-nav__links a {
-  font-family: var(--s-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(236, 236, 236, 0.62);
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-html[dir="rtl"] .s-nav__links a {
-  letter-spacing: 0;
-  font-size: 12px;
-  text-transform: none;
-}
-
-.s-nav__links a:hover {
-  color: var(--s-ink);
-}
-
-.s-nav__side {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-}
-
-.s-nav__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 42px;
-  padding-inline: 16px;
-  border: 1px solid rgba(236, 236, 236, 0.16);
-  border-radius: 999px;
-  background: transparent;
-  font-family: var(--s-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--s-ink);
-  cursor: pointer;
-  transition: border-color 0.3s ease, color 0.3s ease;
-}
-
-html[dir="rtl"] .s-nav__pill {
-  letter-spacing: 0;
-  font-size: 12px;
-  text-transform: none;
-}
-
-.s-nav__pill:hover {
-  border-color: var(--s-accent);
-  color: var(--s-accent);
-}
-
-.s-nav__cv {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .s-nav__cv {
-    display: inline-flex;
-  }
-}
-
-/* ==========================================================================
    Hero — Awwwards Monumental Editorial + Full-Bleed 3D WebGL Waves
    ========================================================================== */
 
@@ -648,9 +495,9 @@ html[dir="rtl"] .s-btn {
   box-shadow: 0 0 0 3px rgba(94, 201, 164, 0.18);
 }
 
-/* chapter strip ----------------------------------------------------------- */
+/* technology band --------------------------------------------------------- */
 
-.s-strip {
+.s-tech {
   position: relative;
   z-index: 2;
   border-block-start: 1px solid rgba(236, 236, 236, 0.12);
@@ -658,104 +505,114 @@ html[dir="rtl"] .s-btn {
   backdrop-filter: blur(6px);
 }
 
-.s-strip__rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  max-width: 1560px;
-  margin-inline: auto;
-}
-
-.s-strip__item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px clamp(10px, 1.4vw, 22px);
-  border-inline-start: 1px solid rgba(236, 236, 236, 0.08);
-  transition: background 0.35s ease;
-}
-
-.s-strip__item:first-child {
-  border-inline-start: 0;
-}
-
-.s-strip__item:hover {
-  background: rgba(236, 236, 236, 0.045);
-}
-
-.s-strip__thumb {
+.s-tech__viewport {
   position: relative;
-  width: 54px;
-  height: 38px;
+  display: flex;
+  direction: ltr;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+/* The rail holds two identical copies and travels exactly one copy width, so
+   the frame at the end of the loop is the frame it started on. Direction is
+   pinned to ltr for the geometry, and the travel reverses in RTL. */
+.s-tech__rail {
+  display: flex;
   flex: 0 0 auto;
-  border-radius: 3px;
-  overflow: hidden;
-  opacity: 0.72;
-  transition: opacity 0.35s ease;
+  direction: ltr;
+  width: max-content;
+  animation: s-tech-travel 68s linear infinite;
+  will-change: transform;
 }
 
-.s-strip__item:hover .s-strip__thumb {
-  opacity: 1;
+.s-tech__copy {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.s-strip__thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.s-strip__meta {
-  min-width: 0;
-}
-
-.s-strip__num {
-  display: block;
-  font-family: var(--s-mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  color: var(--s-accent);
-}
-
-.s-strip__label {
-  display: block;
-  font-family: var(--s-mono);
-  font-size: 9.5px;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(236, 236, 236, 0.66);
+.s-tech__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-inline: 24px;
+  padding-block: 15px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-html[dir="rtl"] .s-strip__num,
-html[dir="rtl"] .s-strip__label {
-  letter-spacing: 0;
-  text-transform: none;
-  font-size: 11px;
+.s-tech__name {
+  font-family: var(--s-mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(236, 236, 236, 0.46);
+  transition: color 0.35s ease;
 }
 
-@media (max-width: 860px) {
-  .s-strip__rail {
-    grid-auto-flow: column;
-    grid-auto-columns: 58%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+.s-tech__dot {
+  width: 3px;
+  height: 3px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(94, 201, 164, 0.42);
+}
+
+@keyframes s-tech-travel {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+html[dir="rtl"] .s-tech__rail {
+  animation-direction: reverse;
+}
+
+.s-tech:hover .s-tech__rail,
+.s-tech:focus-within .s-tech__rail {
+  animation-play-state: paused;
+}
+
+@media (max-width: 720px) {
+  .s-tech__item {
+    gap: 14px;
+    padding-inline: 16px;
+    padding-block: 13px;
   }
 
-  .s-strip__rail::-webkit-scrollbar {
+  .s-tech__name {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* No animation at all: one copy, wrapped, centred, no edge fade. */
+@media (prefers-reduced-motion: reduce) {
+  .s-tech__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .s-tech__rail {
+    animation: none;
+    width: 100%;
+  }
+
+  .s-tech__copy {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-block: 4px;
+  }
+
+  .s-tech__copy[aria-hidden="true"] {
     display: none;
-  }
-
-  .s-strip__item {
-    scroll-snap-align: start;
-  }
-
-  .s-strip__thumb {
-    width: 44px;
-    height: 32px;
   }
 }
 
@@ -1663,32 +1520,6 @@ html[dir="rtl"] .s-footer__bottom {
 /* mobile nav ------------------------------------------------------------- */
 
 @media (max-width: 720px) {
-  .s-nav {
-    inset-block-start: 12px;
-  }
-
-  .s-nav__mark {
-    width: 34px;
-    height: 34px;
-  }
-
-  .s-nav__links {
-    gap: 9px;
-    padding-inline: 6px;
-    margin-inline: 0;
-  }
-
-  .s-nav__links a {
-    font-size: 8.5px;
-    letter-spacing: 0.1em;
-  }
-
-  .s-nav__pill {
-    height: 36px;
-    padding-inline: 12px;
-    font-size: 9px;
-  }
-
   .s-hero__eyebrow {
     font-size: 8.5px;
     letter-spacing: 0.14em;
@@ -1728,22 +1559,6 @@ html[dir="rtl"] .s-hero__intro {
     font-size: 0.98rem;
     line-height: 1.95;
   }
-}
-
-.s-nav__progress {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 2px;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, rgba(94, 201, 164, 0.15) 0%, rgba(94, 201, 164, 0.85) 55%, #6fd9b3 100%);
-  pointer-events: none;
-  transition: transform 0.12s linear;
-}
-
-html[dir="rtl"] .s-nav__progress {
-  transform-origin: 100% 50%;
 }
 
 @keyframes s-rise {
@@ -1801,7 +1616,7 @@ html[dir="rtl"] .s-nav__progress {
     animation-delay: 0.34s;
   }
 
-  .s-strip {
+  .s-tech {
     animation: s-fade 0.9s ease both;
     animation-delay: 0.46s;
   }
@@ -1810,13 +1625,6 @@ html[dir="rtl"] .s-nav__progress {
     animation: s-pulse 2.8s ease-out infinite;
   }
 
-  .s-strip__item {
-    transition: opacity 0.35s ease;
-  }
-
-  .s-strip__rail:hover .s-strip__item:not(:hover) {
-    opacity: 0.55;
-  }
 }
 
 /* Once the entrance has had its time, drop the animation entirely so nothing
@@ -1824,7 +1632,7 @@ html[dir="rtl"] .s-nav__progress {
 .s-page.is-settled .s-hero__meta,
 .s-page.is-settled .s-hero__line,
 .s-page.is-settled .s-hero__bottom,
-.s-page.is-settled .s-strip {
+.s-page.is-settled .s-tech {
   animation: none;
 }
 
@@ -2218,10 +2026,5 @@ html[dir="rtl"] .s-chaprail__label {
   .s-logo-stage,
   .s-logo-veil {
     display: none;
-  }
-
-  .s-nav__mark[data-intro="on"] {
-    opacity: 1;
-    animation: none;
   }
 }
