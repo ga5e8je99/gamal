@@ -16,7 +16,7 @@ export default function LogoIntro() {
     const stage = stageRef.current;
     if (!stage) return;
     if (!logoIntroWillPlay()) {
-      stage.remove();
+      document.querySelectorAll(".s-logo-veil, .s-logo-stage").forEach((n) => n.remove());
       return;
     }
     const mark = document.querySelector(".s-nav__mark");
@@ -51,8 +51,10 @@ export default function LogoIntro() {
   }, []);
 
   return (
-    <span className="s-logo-stage" ref={stageRef} aria-hidden="true">
-      <svg className="s-logo-stage__svg" viewBox={LOGO_VIEWBOX} role="presentation">
+    <>
+      <span className="s-logo-veil" aria-hidden="true" />
+      <span className="s-logo-stage" ref={stageRef} aria-hidden="true">
+        <svg className="s-logo-stage__svg" viewBox={LOGO_VIEWBOX} role="presentation">
         <defs>
           <clipPath id="s-logo-clip">
             <path d={LOGO_PATH} />
@@ -63,7 +65,8 @@ export default function LogoIntro() {
           <image className="s-logo-stage__art" href="/logo-emblem.webp" x="0" y="0" width="699" height="670" />
         </g>
         <path className="s-logo-stage__line" d={LOGO_PATH} pathLength="1" fill="none" />
-      </svg>
-    </span>
+        </svg>
+      </span>
+    </>
   );
 }

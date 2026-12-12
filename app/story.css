@@ -2083,6 +2083,26 @@ html[dir="rtl"] .s-chaprail__label {
    Stroke, opacity and transform only; ~1.5s; once per page load.
    ========================================================================== */
 
+.s-logo-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: #0b0c0d;
+  pointer-events: none;
+  animation:
+    s-veil-out 0.34s ease-out 1.02s forwards,
+    s-logo-hide 0.02s linear 1.36s forwards;
+}
+
+@keyframes s-veil-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 .s-logo-stage {
   position: fixed;
   top: 36%;
@@ -2195,7 +2215,8 @@ html[dir="rtl"] .s-chaprail__label {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .s-logo-stage {
+  .s-logo-stage,
+  .s-logo-veil {
     display: none;
   }
 
