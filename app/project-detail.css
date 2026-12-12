@@ -149,16 +149,75 @@
   object-position: top center;
 }
 
-/* The block sits in one corner of the frame, so the scrim is shaped to that
-   corner: a corner gradient plus a floor, never a wash over the whole image.
-   The screenshot keeps its own brightness where it is actually seen. */
+/* The block sits on a band that is progressively blurred, so the screenshot's
+   own text is no longer readable underneath it and cannot read as a second
+   headline. The mask is shaped to the block's corner and fades out upward, so
+   the top of the cover stays sharp; the extra darkening is inside the same
+   mask. A typographic cover has nothing underneath, so it skips this. */
+.pd__coverVeil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: none;
+  background: linear-gradient(to top, rgb(11 12 13 / 0.5) 0%, rgb(11 12 13 / 0.22) 42%, rgb(11 12 13 / 0) 72%);
+  -webkit-mask-image: radial-gradient(
+    118% 82% at var(--veil-x) 100%,
+    #000 0%,
+    #000 38%,
+    rgb(0 0 0 / 0.82) 56%,
+    rgb(0 0 0 / 0) 78%
+  );
+  mask-image: radial-gradient(
+    118% 82% at var(--veil-x) 100%,
+    #000 0%,
+    #000 38%,
+    rgb(0 0 0 / 0.82) 56%,
+    rgb(0 0 0 / 0) 78%
+  );
+}
+
+.pd__cover--type .pd__coverVeil::after {
+  display: none;
+}
+/* The blurred band. A second copy of the capture, blurred and masked to the
+   block's corner with a radial falloff, so the screenshot's own text stops
+   being readable exactly where the description sits while the top of the
+   cover stays sharp. The scale keeps the blur from showing soft transparent
+   edges. A typographic cover has nothing underneath, so it has no band. */
+.pd__coverArt--soft {
+  z-index: 1;
+  animation: none;
+  filter: blur(22px) saturate(0.92);
+  transform: scale(1.12);
+  -webkit-mask-image: radial-gradient(
+    122% 88% at var(--veil-x) 100%,
+    #000 0%,
+    #000 34%,
+    rgb(0 0 0 / 0.88) 58%,
+    rgb(0 0 0 / 0.45) 74%,
+    rgb(0 0 0 / 0) 90%
+  );
+  mask-image: radial-gradient(
+    122% 88% at var(--veil-x) 100%,
+    #000 0%,
+    #000 34%,
+    rgb(0 0 0 / 0.88) 58%,
+    rgb(0 0 0 / 0.45) 74%,
+    rgb(0 0 0 / 0) 90%
+  );
+}
+
+.pd__coverArt--soft img {
+  filter: none;
+  transform: none;
+}
+
 .pd__coverVeil {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(
+  background:    linear-gradient(
       to bottom,
       rgb(11 12 13 / 0.97) 0%,
       rgb(11 12 13 / 0.9) 6%,
@@ -178,7 +237,7 @@
 
 .pd__coverInner {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   max-width: 1180px;
   margin-inline: auto;

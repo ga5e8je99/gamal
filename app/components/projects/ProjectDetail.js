@@ -77,6 +77,14 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
               <Image src={project.image} alt="" fill sizes="100vw" priority />
             </div>
           ) : null}
+          {/* The same capture again, blurred and masked to the corner the block
+              sits in, so the screenshot's own text is not readable behind the
+              description and the top of the cover stays sharp. */}
+          {project.image ? (
+            <div className="pd__coverArt pd__coverArt--soft" aria-hidden="true">
+              <Image src={project.image} alt="" fill sizes="100vw" />
+            </div>
+          ) : null}
           <div className="pd__coverVeil" aria-hidden="true" />
           <div className="pd__coverInner">
             <p className="pd__eyebrow">{project.category}</p>
