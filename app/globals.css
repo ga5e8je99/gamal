@@ -1020,6 +1020,18 @@ html.lenis body {
   margin-block-end: -0.1em;
 }
 
+/* AOS hides its reveal elements with its own CSS, so a page must never depend
+   on the library having run. Everything it hides stays visible until
+   html.aos-ready is set by the initialiser, and that class is taken off again
+   if AOS did not start - the page then shows its content instead of holding it
+   invisible. */
+html:not(.aos-ready) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+}
+
 [data-aos^="vital-"] {
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
   will-change: transform, opacity, filter, clip-path;
