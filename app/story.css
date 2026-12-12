@@ -943,11 +943,30 @@ html[dir="rtl"] .s-card__stack {
   font-size: 11.5px;
 }
 
-/* Where the cover already prints the name, the category and the description,
-   the card carries the cover, the stack line and the links, and nothing that
-   would be a second copy of what the image says. */
-.s-card__body--cover .s-card__stack {
+/* Where the cover already prints the category and the description, the card
+   carries the cover, the project name as a single compact label, the stack
+   line and the links, and nothing that would be a second copy of the image. */
+.s-card__name {
+  margin: 0;
+  font-family: var(--s-serif);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  line-height: 1.14;
+  letter-spacing: -0.008em;
+  color: var(--s-ink);
+}
+
+html[dir="rtl"] .s-card__name {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.s-card__body--cover .s-card__name {
   margin-block-start: 20px;
+}
+
+.s-card__body--cover .s-card__stack {
+  margin-block-start: 10px;
 }
 
 .s-card__links {

@@ -207,6 +207,9 @@ export default function StoryWork() {
                             <p className="s-card__blurb">{blurbs[project.slug]}</p>
                           </>
                         )}
+                        {project.image ? (
+                          <h3 className="s-card__name">{shortTitle(project.title)}</h3>
+                        ) : null}
                         <p className="s-card__stack">{project.technologies.slice(0, 5).join(" · ")}</p>
                         <div className="s-card__links">
                           <a href={project.liveLink} target="_blank" rel="noopener">
