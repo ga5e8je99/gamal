@@ -1,12 +1,18 @@
 // Copy for the narrative (story) home page. Both languages, same facts as the
 // quiet site: three years, 20+ projects, six case studies, no unverified numbers.
 
+// Ten case studies: the platforms first, then the product builds, then the
+// demos and tools. New work slots in by weight rather than by date.
 export const ORDER = [
   "masar-erp",
+  "shifa-clinic",
+  "nilenites",
+  "tailor",
   "sky-3d-weather",
   "pizzahouse-delivery",
   "jobmatch-ai-resume",
   "event-reservation-dashboard",
+  "attendance",
   "bookstore-platform",
 ];
 
@@ -48,6 +54,14 @@ export const BLURBS = {
       "Event ticketing dashboard: quota tracking, QR check-in and revenue analytics.",
     "bookstore-platform":
       "Bookstore demo: 36-book catalogue, bag, JWT accounts, and a checkout that saves the order.",
+    "shifa-clinic":
+      "Bilingual clinic management: patients, encounters, prescriptions, labs, billing and a patient portal, behind seven roles.",
+    nilenites:
+      "Hotels, car rental and Nile tours in one checkout, with manual payment confirmed by an admin and a printable voucher.",
+    tailor:
+      "Bespoke menswear storefront on Angular and NestJS, with a 35-point measurement profile and fitting bookings.",
+    attendance:
+      "Face-recognition attendance in Python and OpenCV, with a demo mode that never writes a visitor photo to disk.",
   },
   ar: {
     "masar-erp":
@@ -62,6 +76,14 @@ export const BLURBS = {
       "لوحة إدارة تذاكر الفعاليات: تتبع الحصص، وتسجيل حضور بـ QR، وتحليلات الإيرادات.",
     "bookstore-platform":
       "متجر كتب تجريبي: 36 كتابًا، وسلة، وحسابات JWT، وإتمام طلب يحفظ الطلب في قاعدة البيانات.",
+    "shifa-clinic":
+      "إدارة عيادات ثنائية اللغة: المرضى والزيارات والوصفات والتحاليل والفواتير وبوابة للمريض، خلف سبعة أدوار.",
+    nilenites:
+      "فنادق وتأجير سيارات ورحلات نيلية في إتمام طلب واحد، بدفع يدوي يؤكده المشرف وقسيمة قابلة للطباعة.",
+    tailor:
+      "متجر بدلات مفصلة بواجهة Angular وخلفية NestJS، مع ملف قياسات من 35 نقطة وحجوزات قياس.",
+    attendance:
+      "حضور بالتعرف على الوجه بـ Python وOpenCV، مع وضع عرض لا يكتب صورة أي زائر على القرص.",
   },
 };
 
@@ -105,10 +127,10 @@ export const STORY = {
     ],
     work: {
       eyebrow: "01 — Selected work",
-      bandSmall: "six projects,",
+      bandSmall: "ten projects,",
       bandBig: "BUILT END TO END",
       title: "Live, or with the code open",
-      lead: "ERP, weather, food, hiring, ticketing, retail. Six things I designed, built and shipped.",
+      lead: "A clinic, an ERP, a travel booking platform, a tailor's store, a weather globe, and more. Ten things I designed, built and shipped.",
       live: "Live",
       code: "Code",
       case: "Case study",
@@ -245,10 +267,10 @@ export const STORY = {
     ],
     work: {
       eyebrow: "01 — أعمال مختارة",
-      bandSmall: "ستة مشاريع،",
+      bandSmall: "عشرة مشاريع،",
       bandBig: "مبنية من أولها لآخرها",
       title: "حية، أو بكودها مفتوح",
-      lead: "أنظمة ERP، وطقس، وطعام، وتوظيف، وتذاكر، وتجارة. ستة أشياء صممتها وبنيتها وأطلقتها.",
+      lead: "عيادة، ونظام ERP، ومنصة حجوزات سفر، ومتجر بدلات، وكرة طقس، وغيرها. عشرة أشياء صممتها وبنيتها وأطلقتها.",
       live: "معاينة حية",
       code: "الكود",
       case: "تفاصيل المشروع",

@@ -86,20 +86,21 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
         ))}
 
         <section className="pd__blocks">
-          <div data-settle>
-            <p className="pd__kicker">{labels.myRole}</p>
-            <p>{project.role}</p>
-          </div>
-          <div data-settle>
-            <p className="pd__kicker">{labels.techStack}</p>
-            <p>{(project.technologies || []).join(" · ")}</p>
-          </div>
-          <div data-settle>
-            <p className="pd__kicker">{labels.timeline}</p>
-            <p>
-              {project.duration} · {project.client}
-            </p>
-          </div>
+          {[
+            { kicker: labels.myRole, value: project.role },
+            { kicker: labels.techStack, value: (project.technologies || []).join(" · ") },
+            {
+              kicker: labels.timeline,
+              value: [project.duration, project.client].filter(Boolean).join(" · "),
+            },
+          ]
+            .filter((block) => block.value)
+            .map((block) => (
+              <div data-settle key={block.kicker}>
+                <p className="pd__kicker">{block.kicker}</p>
+                <p>{block.value}</p>
+              </div>
+            ))}
         </section>
 
         {project.features?.length ? (

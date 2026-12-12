@@ -186,7 +186,15 @@ export default function StoryWork() {
                         data-aos-duration="1150"
                         data-aos-delay={String(Math.min(index, 3) * 100)}
                       >
-                        <Image src={project.image} alt={shortTitle(project.title)} fill sizes="(max-width: 860px) 82vw, 40vw" />
+                        {project.image ? (
+                          <Image src={project.image} alt={shortTitle(project.title)} fill sizes="(max-width: 860px) 82vw, 40vw" />
+                        ) : (
+                          /* no screenshot yet: the card carries the name typographically */
+                          <span className="s-card__type" aria-hidden="true">
+                            <span>{shortTitle(project.title)}</span>
+                            <span className="s-card__typeCat">{project.category}</span>
+                          </span>
+                        )}
                       </Link>
                       <div className="s-card__body">
                         <div className="s-card__top">
