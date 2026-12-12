@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Project page: visual-first. A full-bleed opening, one statement per screen,
+   then short blocks. Two cover treatments in one system: image-led where the
+   screenshot can carry a full-bleed ground, a plate where it cannot.
+   ========================================================================== */
+
+@font-face {
+  font-family: "PV Serif";
+  src: url("/story/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "PV Serif";
+  src: url("/story/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "PV Arabic";
+  src: url("/story/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+.pd {
+  --pd-serif: "PV Serif", Georgia, "Times New Roman", serif;
+  --pd-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --pd-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --pd-ink: #ececec;
+  --pd-dim: #a3a7ad;
+  --pd-faint: #75797f;
+  --pd-line: #202226;
+  --pd-accent: #5ec9a4;
+  --pd-pad: clamp(20px, 5vw, 88px);
+
+  background: #0b0c0d;
+  color: var(--pd-ink);
+  font-family: var(--pd-sans);
+  overflow-x: hidden;
+}
+
+.pd[dir="rtl"] {
+  --pd-serif: "PV Arabic", Georgia, serif;
+}
+
+.pd *,
+.pd *::before,
+.pd *::after {
+  box-sizing: border-box;
+}
+
+.pd img {
+  display: block;
+  max-width: 100%;
+}
+
+.pd h1,
+.pd h2,
+.pd h3,
+.pd p,
+.pd ul,
+.pd dl,
+.pd figure {
+  margin: 0;
+}
+
+.pd ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* shared entrance --------------------------------------------------------- */
+
+.pd [data-settle] {
+  opacity: 0.35;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pd [data-settle].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pd-rise {
+  from {
+    opacity: 0.55;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd [data-settle] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .pd * {
+    animation: none !important;
+  }
+}
+
+.pd__cover {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-block-end: 1px solid var(--pd-line);
+}
+
+.pd__coverArt {
+  position: absolute;
+  inset: 0;
+  animation: pd-zoom 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pd__coverArt img {
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.9;
+}
+
+.pd__coverVeil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 13, 0.72) 0%, rgba(11, 12, 13, 0) 22%),
+    linear-gradient(to top, #0b0c0d 6%, rgba(11, 12, 13, 0.9) 40%, rgba(11, 12, 13, 0.42) 78%, rgba(11, 12, 13, 0.5) 100%);
+}
+
+.pd__coverInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 var(--pd-pad) clamp(40px, 7vh, 84px);
+}
+
+.pd__eyebrow {
+  font-family: var(--pd-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pd-accent);
+  margin-block-end: 16px;
+  animation: pd-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.pd__coverInner h1 {
+  font-family: var(--pd-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 8.4vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  animation: pd-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.pd__coverInner h1 em {
+  font-style: italic;
+  color: var(--pd-accent);
+}
+
+.pd[dir="rtl"] .pd__coverInner h1 {
+  font-size: clamp(2.2rem, 5.6vw, 4.2rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.pd[dir="rtl"] .pd__coverInner h1 em {
+  font-style: normal;
+}
+
+.pd__sub {
+  margin-block-start: 20px;
+  max-width: 52ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.7;
+  color: rgba(236, 236, 236, 0.78);
+  animation: pd-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.pd__coverLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 26px;
+  animation: pd-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.pd__btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--pd-accent);
+  color: #08120e;
+  font-family: var(--pd-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pd__btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(236, 236, 236, 0.28);
+  color: var(--pd-ink);
+}
+
+.pd__statement {
+  min-height: 78svh;
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(60px, 10vh, 120px) var(--pd-pad);
+  border-block-end: 1px solid rgba(32, 34, 38, 0.7);
+}
+
+.pd__kicker {
+  font-family: var(--pd-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pd-accent);
+}
+
+.pd__big {
+  font-family: var(--pd-serif);
+  font-size: clamp(1.6rem, 3.4vw, 2.9rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+
+.pd[dir="rtl"] .pd__big {
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  line-height: 1.5;
+  letter-spacing: 0;
+  max-width: 30ch;
+}
+
+.pd__blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(48px, 7vh, 88px) var(--pd-pad);
+}
+
+.pd__blocks p:last-child {
+  margin-block-start: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--pd-dim);
+}
+
+.pd__features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 48px;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 0 var(--pd-pad) clamp(56px, 8vh, 96px);
+}
+
+.pd__features h3 {
+  font-size: 14.5px;
+  font-weight: 500;
+  margin-block-end: 6px;
+}
+
+.pd__features p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--pd-dim);
+}
+
+.pd__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 28px var(--pd-pad);
+  border-block-start: 1px solid var(--pd-line);
+  font-family: var(--pd-mono);
+  font-size: 11px;
+  color: var(--pd-dim);
+}
+
+.pd__pager a:hover {
+  color: var(--pd-accent);
+}
+
+@media (max-width: 820px) {
+  .pd__blocks,
+  .pd__features {
+    grid-template-columns: 1fr;
+  }
+
+  .pd__statement {
+    min-height: auto;
+  }
+
+  /* on a phone the name has to be on the first screen, not below it */
+  .pd__cover {
+    min-height: 76svh;
+  }
+
+  .pd__cover--plate .pd__coverArt {
+    height: 52%;
+  }
+
+  .pd__coverInner h1 {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+
+  .pd__cover--image .pd__coverInner h1 {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Cover treatments. A 1024px UI screenshot cannot carry a 1440 full-bleed
+   ground without going soft, so it sits as a plate in the top of the opening
+   and fades into the page; only the files that are wide enough lead full-bleed.
+   -------------------------------------------------------------------------- */
+
+.pd__cover--plate .pd__coverArt {
+  inset: 0 0 auto 0;
+  height: 60%;
+}
+
+.pd__cover--plate .pd__coverArt img {
+  object-position: top center;
+  opacity: 0.55;
+  filter: blur(1.5px) saturate(0.9);
+}
+
+.pd__cover--plate .pd__coverVeil {
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 13, 0.78) 0%, rgba(11, 12, 13, 0.94) 54%, #0b0c0d 72%);
+}
+
+.pd__cover--type {
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(94, 201, 164, 0.14), transparent 58%),
+    linear-gradient(to bottom, #101214, #0b0c0d 72%);
+}
+
+.pd__cover--type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(236, 236, 236, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 236, 236, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(120% 90% at 18% 8%, #000 18%, transparent 70%);
+  mask-image: radial-gradient(120% 90% at 18% 8%, #000 18%, transparent 70%);
+  pointer-events: none;
+}
