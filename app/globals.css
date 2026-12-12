@@ -697,3 +697,209 @@ p:last-child {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Lenis smooth inertia & Vital-style AOS choreography ---------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.s-mask {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.1em;
+  margin-block-end: -0.1em;
+}
+
+[data-aos^="vital-"] {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, opacity, filter, clip-path;
+}
+
+/* 1. Masked baseline-curtain headline reveal */
+[data-aos="vital-mask"] {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 112%, 0) skewY(2deg);
+  transform-origin: 0% 100%;
+  transition-property: transform, opacity;
+}
+
+html[dir="rtl"] [data-aos="vital-mask"] {
+  transform: translate3d(0, 112%, 0);
+}
+
+[data-aos="vital-mask"].aos-animate {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) skewY(0deg);
+}
+
+/* 2. Atmospheric blur-to-sharp depth reveal */
+[data-aos="vital-blur"] {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition-property: opacity, transform, filter;
+}
+
+[data-aos="vital-blur"].aos-animate {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 3. Cinematic film-curtain clip-path image reveal + zoom settle */
+[data-aos="vital-clip"] {
+  clip-path: inset(100% 0% 0% 0% round 4px);
+  opacity: 0.25;
+  transition-property: clip-path, opacity;
+}
+
+[data-aos="vital-clip"].aos-animate {
+  clip-path: inset(0% 0% 0% 0% round 4px);
+  opacity: 1;
+}
+
+[data-aos="vital-clip"] img {
+  transform: scale(1.16);
+  transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-aos="vital-clip"].aos-animate img {
+  transform: scale(1.001);
+}
+
+.s-card:hover [data-aos="vital-clip"].aos-animate img {
+  transform: scale(1.045);
+}
+
+/* 4. Self-drawing architectural hairline */
+[data-aos="vital-line"] {
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  opacity: 0.15;
+  transition-property: transform, opacity;
+}
+
+html[dir="rtl"] [data-aos="vital-line"] {
+  transform-origin: 100% 50%;
+}
+
+[data-aos="vital-line"].aos-animate {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 5. Elevated 3D perspective card emergence */
+[data-aos="vital-card"] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: perspective(1050px) translate3d(0, 38px, -34px) rotateX(7deg);
+  transition-property: opacity, transform, filter;
+}
+
+[data-aos="vital-card"].aos-animate {
+  opacity: 1;
+  filter: blur(0px);
+  transform: perspective(1050px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* 6. Focal scale & focus-pull reveal */
+[data-aos="vital-scale"] {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate3d(0, 28px, 0) scale(0.94);
+  transition-property: opacity, transform, filter;
+}
+
+[data-aos="vital-scale"].aos-animate {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-aos="fade-up"] {
+  transform: translate3d(0, 34px, 0);
+}
+
+[data-aos="fade-down"] {
+  transform: translate3d(0, -34px, 0);
+}
+
+[data-aos="fade-left"] {
+  transform: translate3d(34px, 0, 0);
+}
+
+[data-aos="fade-right"] {
+  transform: translate3d(-34px, 0, 0);
+}
+
+[data-aos="zoom-in"] {
+  transform: scale(0.92);
+}
+
+[data-aos="zoom-in-up"] {
+  transform: translate3d(0, 30px, 0) scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos],
+  [data-aos^="vital-"],
+  [data-aos="vital-clip"] img {
+    opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.s-tilt3d {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.7, 0, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.s-tilt3d__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: calc(var(--tilt-glare, 0) * 0.9);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+    rgba(94, 201, 164, 0.14),
+    rgba(236, 236, 236, 0.03) 38%,
+    transparent 68%
+  );
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .s-tilt3d {
+    transform: none !important;
+    transition: none;
+  }
+
+  .s-tilt3d__shine {
+    display: none;
+  }
+}

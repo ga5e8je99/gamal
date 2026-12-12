@@ -11,12 +11,12 @@ export default function StoryFooter() {
     <footer className="s-footer">
       <div className="s-shell">
         <div className="s-footer__grid">
-          <div>
+          <div data-aos="vital-blur">
             <p className="s-footer__name">Gamal Ahmed</p>
             <p className="s-footer__role">{copy.footer.role}</p>
           </div>
 
-          <div className="s-footer__col">
+          <div className="s-footer__col" data-aos="vital-blur" data-aos-delay="100">
             <ul>
               <li>
                 <a href="#work">{copy.nav.work}</a>
@@ -33,7 +33,7 @@ export default function StoryFooter() {
             </ul>
           </div>
 
-          <div className="s-footer__col">
+          <div className="s-footer__col" data-aos="vital-blur" data-aos-delay="150">
             <ul>
               <li>
                 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -57,7 +57,7 @@ export default function StoryFooter() {
           </div>
         </div>
 
-        <div className="s-footer__bottom">
+        <div className="s-footer__bottom" data-aos="vital-blur" data-aos-delay="150">
           <span>{copy.footer.rights}</span>
           <span>{copy.footer.note}</span>
           <a href="#top">{copy.footer.top} ↑</a>

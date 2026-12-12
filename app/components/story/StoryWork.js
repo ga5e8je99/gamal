@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { INITIAL_PROJECTS } from "@/lib/siteData";
 import { STORY, BLURBS, ORDER } from "./content";
+import Tilt3D from "./Tilt3D";
 
 const shortTitle = (title) => title.split(" – ")[0];
 
@@ -23,14 +24,23 @@ export default function StoryWork() {
 
   const railRef = useRef(null);
   const cardRefs = useRef([]);
+  const cfRefs = useRef([]);
   const [active, setActive] = useState(0);
 
-  const syncActive = useCallback(() => {
+  const syncCoverflow = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
+
     const railRect = rail.getBoundingClientRect();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const anchorX = isRTL
+      ? railRect.right - railRect.width * 0.28
+      : railRect.left + railRect.width * 0.28;
+    const span = Math.max(railRect.width * 0.62, 320);
+
     let best = 0;
     let bestDist = Infinity;
+
     cardRefs.current.forEach((card, index) => {
       if (!card) return;
       const rect = card.getBoundingClientRect();
@@ -41,20 +51,49 @@ export default function StoryWork() {
         bestDist = dist;
         best = index;
       }
+
+      const cfNode = cfRefs.current[index];
+      if (!cfNode) return;
+
+      if (reduce) {
+        cfNode.style.setProperty("--cf", "0");
+        cfNode.style.setProperty("--cf-abs", "0");
+        return;
+      }
+
+      const cardCenter = rect.left + rect.width * 0.5;
+      const raw = (cardCenter - anchorX) / span;
+      const clamped = Math.max(-1.25, Math.min(1.25, raw));
+      cfNode.style.setProperty("--cf", clamped.toFixed(4));
+      cfNode.style.setProperty("--cf-abs", Math.min(1, Math.abs(clamped)).toFixed(4));
     });
+
     setActive(best);
   }, [isRTL]);
 
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return undefined;
-    rail.addEventListener("scroll", syncActive, { passive: true });
-    window.addEventListener("resize", syncActive);
-    return () => {
-      rail.removeEventListener("scroll", syncActive);
-      window.removeEventListener("resize", syncActive);
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          syncCoverflow();
+        });
+      }
     };
-  }, [syncActive]);
+
+    onScroll();
+    rail.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rail.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [syncCoverflow]);
 
   const goTo = (index) => {
     const clamped = Math.max(0, Math.min(projects.length - 1, index));
@@ -65,29 +104,41 @@ export default function StoryWork() {
   return (
     <>
       <section className="s-band" aria-labelledby="chapter-work">
-        <span className="s-band__num" aria-hidden="true">
+        <div className="s-band__spotlight" aria-hidden="true" />
+        <span className="s-band__num" aria-hidden="true" data-scroll-3d="band-num">
           01
         </span>
-        <div className="s-band__inner">
-          <p className="s-eyebrow s-eyebrow--ink" id="chapter-work">
+        <div className="s-band__inner" data-scroll-3d="band">
+          <p className="s-eyebrow s-eyebrow--ink" id="chapter-work" data-aos="vital-blur">
             {copy.work.eyebrow}
           </p>
           <h2 className="s-band__title">
-            <span className="s-band__small">{copy.work.bandSmall}</span>
-            <span className="s-band__big">{copy.work.bandBig}</span>
+            <span className="s-band__small" data-scroll-3d="kinetic-a">
+              {copy.work.bandSmall}
+            </span>
+            <span className="s-band__big" data-scroll-3d="kinetic-b">
+              {copy.work.bandBig}
+            </span>
           </h2>
-          <p className="s-band__note">{copy.work.lead}</p>
+          <p className="s-band__note" data-aos="vital-blur" data-aos-delay="150">
+            {copy.work.lead}
+          </p>
         </div>
       </section>
 
       <section className="s-section" id="work">
         <div className="s-shell">
-          <div className="s-section__head" data-reveal>
+          <div className="s-section__head">
             <div>
-              <p className="s-eyebrow">{copy.work.eyebrow}</p>
-              <h2 className="s-h2">{copy.work.title}</h2>
+              <p className="s-eyebrow" data-aos="vital-blur">{copy.work.eyebrow}</p>
+              <h2 className="s-h2 s-mask">
+                <span data-aos="vital-mask" data-aos-delay="100">{copy.work.title}</span>
+              </h2>
             </div>
-            <div className="s-controls">
+            <div className="s-controls" data-aos="vital-blur" data-aos-delay="150">
+              <span className="s-controls__count" aria-live="polite">
+                {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+              </span>
               <button
                 type="button"
                 className="s-round"
@@ -109,39 +160,60 @@ export default function StoryWork() {
             </div>
           </div>
 
-          <div className="s-rail" ref={railRef} data-reveal>
-            {projects.map((project, index) => (
-              <article
-                className="s-card"
-                key={project.id}
-                ref={(node) => {
-                  cardRefs.current[index] = node;
-                }}
-              >
-                <Link className="s-card__media" href={`/projects/${project.slug || project.id}`}>
-                  <Image src={project.image} alt={shortTitle(project.title)} fill sizes="(max-width: 860px) 82vw, 40vw" />
-                </Link>
-                <div className="s-card__top">
-                  <span className="s-card__num">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="s-card__cat">{project.category}</span>
+          <div className="s-rail-stage" data-scroll-3d="plane">
+            <div className="s-rail" ref={railRef} data-lenis-prevent>
+              {projects.map((project, index) => (
+                <div
+                  className="s-card-wrap"
+                  key={project.id}
+                  ref={(node) => {
+                    cardRefs.current[index] = node;
+                  }}
+                  data-aos="vital-card"
+                  data-aos-delay={String(Math.min(index, 3) * 100)}
+                >
+                  <div
+                    className={`s-card-cf${index === active ? " is-focal" : ""}`}
+                    ref={(node) => {
+                      cfRefs.current[index] = node;
+                    }}
+                  >
+                    <Tilt3D as="article" className="s-card" maxTilt={6} scale={1.015}>
+                      <Link
+                        className="s-card__media"
+                        href={`/projects/${project.slug || project.id}`}
+                        data-aos="vital-clip"
+                        data-aos-duration="1150"
+                        data-aos-delay={String(Math.min(index, 3) * 100)}
+                      >
+                        <Image src={project.image} alt={shortTitle(project.title)} fill sizes="(max-width: 860px) 82vw, 40vw" />
+                      </Link>
+                      <div className="s-card__body">
+                        <div className="s-card__top">
+                          <span className="s-card__num">{String(index + 1).padStart(2, "0")}</span>
+                          <span className="s-card__cat">{project.category}</span>
+                        </div>
+                        <h3 className="s-card__title">{shortTitle(project.title)}</h3>
+                        <p className="s-card__blurb">{blurbs[project.slug]}</p>
+                        <p className="s-card__stack">{project.technologies.slice(0, 5).join(" · ")}</p>
+                        <div className="s-card__links">
+                          <a href={project.liveLink} target="_blank" rel="noopener">
+                            {copy.work.live} ↗
+                          </a>
+                          <a href={project.githubLink} target="_blank" rel="noopener">
+                            {copy.work.code} ↗
+                          </a>
+                          <Link href={`/projects/${project.slug || project.id}`}>{copy.work.case} →</Link>
+                        </div>
+                      </div>
+                    </Tilt3D>
+                  </div>
                 </div>
-                <h3 className="s-card__title">{shortTitle(project.title)}</h3>
-                <p className="s-card__blurb">{blurbs[project.slug]}</p>
-                <p className="s-card__stack">{project.technologies.slice(0, 5).join(" · ")}</p>
-                <div className="s-card__links">
-                  <a href={project.liveLink} target="_blank" rel="noopener">
-                    {copy.work.live} ↗
-                  </a>
-                  <a href={project.githubLink} target="_blank" rel="noopener">
-                    {copy.work.code} ↗
-                  </a>
-                  <Link href={`/projects/${project.slug || project.id}`}>{copy.work.case} →</Link>
-                </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
 
-          <div className="s-progress" aria-hidden="true">
+          <div className="s-progress" aria-hidden="true" data-aos="vital-line" data-aos-duration="1200">
             <span
               className="s-progress__bar"
               style={{ width: `${((active + 1) / projects.length) * 100}%` }}
