@@ -235,9 +235,36 @@
     linear-gradient(to top, rgb(11 12 13 / 0.97) 0%, rgb(11 12 13 / 0.7) 14%, rgb(11 12 13 / 0.12) 40%, rgb(11 12 13 / 0) 58%);
 }
 
+/* The description block gets its own ground: an opaque panel in the page
+   colour across the bottom of the cover, fading into the image above it so it
+   reads as one composition rather than a pasted-on bar. The screenshot stays
+   sharp wherever it is visible; underneath the block it is covered. The blurred
+   band above the panel softens the step from image to ground. A typographic
+   cover has no image to cover, so it carries no panel. */
+.pd__cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: clamp(260px, 46vh, 420px);
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(11 12 13 / 0) 0%,
+    rgb(11 12 13 / 0.5) 20%,
+    rgb(11 12 13 / 0.95) 44%,
+    #0b0c0d 60%,
+    #0b0c0d 100%
+  );
+}
+
+.pd__cover--type::after {
+  display: none;
+}
+
 .pd__coverInner {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   width: 100%;
   max-width: 1180px;
   margin-inline: auto;
