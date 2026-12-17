@@ -81,7 +81,7 @@
       "duration": "5 Weeks",
       "client": "Personal / Open Source",
       "image": "/projectImage/sky.webp",
-      "technologies": ["React", "Three.js", "WebGL", "Tailwind CSS", "OpenWeather API", "Vite"],
+      "technologies": ["React 19", "React Three Fiber", "Three.js", "react-globe.gl", "Material UI", "Framer Motion", "Vite", "OpenWeather API"],
       "features": [
         {
           "title": "Interactive 3D Globe Navigation",
@@ -120,7 +120,7 @@
       "duration": "5 Weeks",
       "client": "Restaurant Chain",
       "image": "/projectImage/pizza.webp",
-      "technologies": ["React", "Redux", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+      "technologies": ["Next.js 15", "React 19", "JavaScript", "Tailwind CSS", "Zustand", "Framer Motion", "Swiper"],
       "features": [
         {
           "title": "Artisan Menu & Category Filtering",
@@ -159,7 +159,7 @@
       "duration": "6 Weeks",
       "client": "HR Tech / Career Platform",
       "image": "/projectImage/jobMatch.webp",
-      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+      "technologies": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zustand", "MongoDB (Mongoose)", "JWT Auth", "OpenAI API", "PDF.js"],
       "features": [
         {
           "title": "Instant ATS Readiness Scoring",
@@ -198,7 +198,7 @@
       "duration": "6 Weeks",
       "client": "Event Management Agency",
       "image": "/projectImage/screenshot.webp",
-      "technologies": ["React", "Tailwind CSS", "Express.js", "MongoDB"],
+      "technologies": ["Next.js 15", "React 19", "Material UI", "Express.js", "MongoDB (Mongoose)", "JWT Auth", "Framer Motion"],
       "features": [
         {
           "title": "Real-Time Quota & Revenue Analytics",
