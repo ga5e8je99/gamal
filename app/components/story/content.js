@@ -104,7 +104,7 @@ export const STORY = {
       titleA: "Hi, I'm Gamal —",
       titleB: "Software engineer. ERP. IT.",
       intro:
-        "Since 2023 I've taken products from the first screen to the deployed build: React and Next.js up front, Node and PostgreSQL behind. ERPs, weather globes, food ordering, hiring tools.",
+        "I've taken products from the first screen to the deployed build: React and Next.js up front, Node and PostgreSQL behind. ERPs, weather globes, food ordering, hiring tools.",
       cta: "Explore my work",
       avail: "Available for work",
       base: "Cairo, Egypt · works remotely",
@@ -165,7 +165,7 @@ export const STORY = {
           org: "Self-employed",
           line:
             "Client and product work. Lead architect of Masar ERP, a multi-tenant ERP platform, Jun – Nov 2026.",
-          period: "2023 – Present",
+          period: "",
           place: "Remote",
         },
         {
@@ -244,7 +244,7 @@ export const STORY = {
       titleA: "أهلاً، أنا جمال —",
       titleB: "مهندس برمجيات. ERP. IT.",
       intro:
-        "منذ ٢٠٢٣ أتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وPostgreSQL في الخلف. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب طعام، وأدوات توظيف.",
+        "أتولى المنتج من أول شاشة حتى النشر: React وNext.js في الواجهة، وNode وPostgreSQL في الخلف. أنظمة ERP، وطقس ثلاثي الأبعاد، وتطبيقات طلب طعام، وأدوات توظيف.",
       cta: "استكشف أعمالي",
       avail: "متاح للمشاريع الجديدة",
       base: "القاهرة، مصر · أعمل عن بُعد",
@@ -305,7 +305,7 @@ export const STORY = {
           org: "عمل حر",
           line:
             "أعمال لعملاء ومنتجات. المهندس المعماري الرئيسي لنظام Masar ERP، منصة ERP متعددة المستأجرين، يونيو – نوفمبر 2026.",
-          period: "2023 – الآن",
+          period: "",
           place: "عن بُعد",
         },
         {
