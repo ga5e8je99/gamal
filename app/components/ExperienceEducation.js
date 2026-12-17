@@ -354,8 +354,8 @@ export default function ExperienceEducation() {
                 {dict.experience.downloadCtaDesc}
               </p>
               <a
-                href="/Gamal_Ahmed_Resume.pdf"
-                download="Gamal_Ahmed_Resume.pdf"
+                href="/Gamal_Ahmed_SE.pdf"
+                download="Gamal_Ahmed_SE.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3 bg-linear-to-r from-teal-500 to-emerald-600 text-white font-medium rounded-lg hover:from-teal-600 hover:to-emerald-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/25"

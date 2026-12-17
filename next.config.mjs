@@ -7,6 +7,15 @@ const nextConfig = {
     minimumCacheTTL: 60,
   },
   compress: true,
+  async redirects() {
+    return [
+      {
+        source: '/Gamal_Ahmed_Resume.pdf',
+        destination: '/Gamal_Ahmed_SE.pdf',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -203,8 +203,8 @@ export default function Navbar() {
 
               {/* Download CV Button */}
               <motion.a
-                href="/Gamal_Ahmed_Resume.pdf"
-                download="Gamal_Ahmed_Resume.pdf"
+                href="/Gamal_Ahmed_SE.pdf"
+                download="Gamal_Ahmed_SE.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.03 }}
@@ -289,8 +289,8 @@ export default function Navbar() {
 
               <div className="pt-2 border-t border-gray-800/80">
                 <a
-                  href="/Gamal_Ahmed_Resume.pdf"
-                  download="Gamal_Ahmed_Resume.pdf"
+                  href="/Gamal_Ahmed_SE.pdf"
+                  download="Gamal_Ahmed_SE.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsMobileMenuOpen(false)}

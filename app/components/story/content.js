@@ -375,5 +375,5 @@ export const CONTACT = {
   github: "https://github.com/ga5e8je99",
   githubLabel: "github.com/ga5e8je99",
   linkedin: "https://linkedin.com/in/gamal-ahmed--",
-  cv: "/Gamal_Ahmed_Resume.pdf",
+  cv: "/Gamal_Ahmed_SE.pdf",
 };

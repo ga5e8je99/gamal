@@ -149,7 +149,7 @@ export default function Hero() {
               {profile.resumeUrl && (
                 <a
                   href={profile.resumeUrl}
-                  download="Gamal_Ahmed_Resume.pdf"
+                  download="Gamal_Ahmed_SE.pdf"
                   className="px-5 py-3.5 text-gray-400 hover:text-teal-300 font-medium text-sm transition-colors flex items-center gap-2 underline underline-offset-4 decoration-gray-700 hover:decoration-teal-500"
                 >
                   <FiBriefcase className="text-base" />
