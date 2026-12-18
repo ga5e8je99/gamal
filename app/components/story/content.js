@@ -1,7 +1,7 @@
 // Copy for the narrative (story) home page. Both languages, same facts as the
 // quiet site: two years, 20+ projects, six case studies, no unverified numbers.
 
-// Ten case studies: the platforms first, then the product builds, then the
+// Nine case studies: the platforms first, then the product builds, then the
 // demos and tools. New work slots in by weight rather than by date.
 export const ORDER = [
   "masar-erp",
@@ -122,10 +122,10 @@ export const STORY = {
     ],
     work: {
       eyebrow: "01 — Selected work",
-      bandSmall: "ten projects,",
+      bandSmall: "nine projects,",
       bandBig: "BUILT END TO END",
       title: "Live, or with the code open",
-      lead: "A clinic, an ERP, a travel booking platform, a tailor's store, a weather globe, and more. Ten things I designed, built and shipped.",
+      lead: "A clinic, an ERP, a travel booking platform, a tailor's store, a weather globe, and more. Nine things I designed, built and shipped.",
       live: "Live",
       code: "Code",
       case: "Case study",
@@ -262,10 +262,10 @@ export const STORY = {
     ],
     work: {
       eyebrow: "01 — أعمال مختارة",
-      bandSmall: "عشرة مشاريع،",
+      bandSmall: "تسعة مشاريع،",
       bandBig: "مبنية من أولها لآخرها",
       title: "حية، أو بكودها مفتوح",
-      lead: "عيادة، ونظام ERP، ومنصة حجوزات سفر، ومتجر بدلات، وكرة طقس، وغيرها. عشرة أشياء صممتها وبنيتها وأطلقتها.",
+      lead: "عيادة، ونظام ERP، ومنصة حجوزات سفر، ومتجر بدلات، وكرة طقس، وغيرها. تسعة أشياء صممتها وبنيتها وأطلقتها.",
       live: "معاينة حية",
       code: "الكود",
       case: "تفاصيل المشروع",

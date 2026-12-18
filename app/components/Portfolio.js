@@ -88,7 +88,6 @@ export default function Portfolio() {
         title.includes("ai") ||
         title.includes("resume") ||
         title.includes("jobmatch") ||
-        title.includes("neo") ||
         desc.includes("ai") ||
         desc.includes("ats") ||
         desc.includes("gemini") ||
