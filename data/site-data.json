@@ -30,7 +30,11 @@
     {
       "id": "proj-0",
       "slug": "masar-erp",
-      "aliases": ["masar-erp-system", "erp-system", "masar"],
+      "aliases": [
+        "masar-erp-system",
+        "erp-system",
+        "masar"
+      ],
       "title": "Masar ERP – Enterprise Resource Planning & Financial Platform",
       "tagline": "Production Multi-Tenant ERP System with Real-Time Accounting, Inventory Control, Sales, HR & Executive Analytics",
       "description": "Comprehensive full-stack enterprise ERP system featuring double-entry accounting, real-time inventory management, complete sales & purchasing lifecycles, HR payroll, and real-time executive dashboard analytics.",
@@ -42,7 +46,16 @@
       "duration": "8 Weeks",
       "client": "Enterprise / Commercial Distribution",
       "image": "/projectImage/masar-erp.webp",
-      "technologies": ["Next.js 15", "TypeScript", "Prisma ORM", "PostgreSQL", "Auth.js v5", "Tailwind CSS", "next-intl", "Recharts"],
+      "technologies": [
+        "Next.js 15",
+        "TypeScript",
+        "Prisma ORM",
+        "PostgreSQL",
+        "Auth.js v5",
+        "Tailwind CSS",
+        "next-intl",
+        "Recharts"
+      ],
       "features": [
         {
           "title": "Double-Entry Financial Accounting & General Ledger",
@@ -69,7 +82,10 @@
     {
       "id": "proj-1",
       "slug": "sky-3d-weather",
-      "aliases": ["3d-ecommerce-platform", "sky-weather-app"],
+      "aliases": [
+        "3d-ecommerce-platform",
+        "sky-weather-app"
+      ],
       "title": "Sky – 3D Interactive Weather Application",
       "tagline": "Real-Time 3D Weather Globe with Interactive Spatial Visualizations & Global Atmospheric Data",
       "description": "Interactive 3D weather globe application visualizing real-time global weather conditions, forecasts, and atmospheric metrics with smooth WebGL animations.",
@@ -81,7 +97,16 @@
       "duration": "5 Weeks",
       "client": "Personal / Open Source",
       "image": "/projectImage/sky.webp",
-      "technologies": ["React 19", "React Three Fiber", "Three.js", "react-globe.gl", "Material UI", "Framer Motion", "Vite", "OpenWeather API"],
+      "technologies": [
+        "React 19",
+        "React Three Fiber",
+        "Three.js",
+        "react-globe.gl",
+        "Material UI",
+        "Framer Motion",
+        "Vite",
+        "OpenWeather API"
+      ],
       "features": [
         {
           "title": "Interactive 3D Globe Navigation",
@@ -108,7 +133,10 @@
     {
       "id": "proj-2",
       "slug": "pizzahouse-delivery",
-      "aliases": ["pizza-delivery-app", "pizza-lab"],
+      "aliases": [
+        "pizza-delivery-app",
+        "pizza-lab"
+      ],
       "title": "PizzaHouse – Online Food Ordering & Delivery App",
       "tagline": "Fast, Modern Stone-Baked Pizza Ordering System with Real-Time Cart & Customization",
       "description": "Modern, responsive food ordering application featuring stone-baked pizzas, interactive customization, fast delivery dispatch, and seamless cart state management.",
@@ -120,7 +148,15 @@
       "duration": "5 Weeks",
       "client": "Restaurant Chain",
       "image": "/projectImage/pizza.webp",
-      "technologies": ["Next.js 15", "React 19", "JavaScript", "Tailwind CSS", "Zustand", "Framer Motion", "Swiper"],
+      "technologies": [
+        "Next.js 15",
+        "React 19",
+        "JavaScript",
+        "Tailwind CSS",
+        "Zustand",
+        "Framer Motion",
+        "Swiper"
+      ],
       "features": [
         {
           "title": "Artisan Menu & Category Filtering",
@@ -147,7 +183,10 @@
     {
       "id": "proj-3",
       "slug": "jobmatch-ai-resume",
-      "aliases": ["jobmatch-recruitment-portal", "ai-resume"],
+      "aliases": [
+        "jobmatch-recruitment-portal",
+        "ai-resume"
+      ],
       "title": "JobMatch AI – Smart ATS Resume Analyzer & Builder",
       "tagline": "Build & Optimize Resumes That Pass Applicant Tracking Systems (ATS) with Instant AI Feedback",
       "description": "AI-powered resume optimization tool that analyzes CVs against ATS criteria, scores keyword alignment, and provides instant actionable recommendations.",
@@ -159,7 +198,17 @@
       "duration": "6 Weeks",
       "client": "HR Tech / Career Platform",
       "image": "/projectImage/jobMatch.webp",
-      "technologies": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zustand", "MongoDB (Mongoose)", "JWT Auth", "OpenAI API", "PDF.js"],
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Zustand",
+        "MongoDB (Mongoose)",
+        "JWT Auth",
+        "OpenAI API",
+        "PDF.js"
+      ],
       "features": [
         {
           "title": "Instant ATS Readiness Scoring",
@@ -182,45 +231,6 @@
       "githubLink": "https://github.com/ga5e8je99/AI-Resume.git",
       "featured": true,
       "category": "Full-Stack"
-    },
-    {
-      "id": "proj-4",
-      "slug": "event-reservation-dashboard",
-      "aliases": ["eventy-management", "eventy"],
-      "title": "Event Management & Reservation Dashboard",
-      "tagline": "Comprehensive Event Ticketing, Attendance Analytics & Revenue Management",
-      "description": "Centralized administrative portal for tracking event registrations, ticketing quotas, attendee check-ins, and revenue.",
-      "overview": "An end-to-end event management dashboard that streamlines ticket distribution, attendee quotas, registration tracking, and financial analytics for corporate conferences and cultural events.",
-      "problem": "Organizers were losing track of ticket sales and attendee quotas using fragmented spreadsheets, causing check-in bottlenecks and revenue reconciliation errors.",
-      "solution": "Designed an administrative dashboard with real-time quota tracking, MongoDB aggregations for analytics charts, and unique QR ticket verification endpoints.",
-      "role": "Developed administrative dashboard with React, Tailwind UI, Express backend controllers, and MongoDB aggregations.",
-      "impact": "Automated ticket tracking, eliminated manual spreadsheet errors, and slashed check-in wait times by 60%.",
-      "duration": "6 Weeks",
-      "client": "Event Management Agency",
-      "image": "/projectImage/screenshot.webp",
-      "technologies": ["Next.js 15", "React 19", "Material UI", "Express.js", "MongoDB (Mongoose)", "JWT Auth", "Framer Motion"],
-      "features": [
-        {
-          "title": "Real-Time Quota & Revenue Analytics",
-          "desc": "Interactive KPI widgets tracking gross sales, available capacity, and ticket tier velocity."
-        },
-        {
-          "title": "Multi-Tier Ticket Management",
-          "desc": "Custom pricing brackets (Early Bird, VIP, Student) with automated expiration triggers."
-        },
-        {
-          "title": "Fast QR Check-in System",
-          "desc": "Sub-second attendee badge scanning and check-in confirmation to eliminate venue congestion."
-        },
-        {
-          "title": "CSV/PDF Export Center",
-          "desc": "One-click export of financial reconciliations and attendee manifest reports."
-        }
-      ],
-      "liveLink": "https://eventy.vercel.app",
-      "githubLink": "https://github.com/ga5e8je99/eventy",
-      "featured": true,
-      "category": "Full-Stack"
     }
   ],
   "services": [
@@ -235,7 +245,11 @@
         "E-commerce & Custom CMS Solutions",
         "SEO & Mobile-First Optimization"
       ],
-      "pricing": { "basic": "$500", "standard": "$1,200", "premium": "$2,500" }
+      "pricing": {
+        "basic": "$500",
+        "standard": "$1,200",
+        "premium": "$2,500"
+      }
     },
     {
       "id": "srv-2",
@@ -247,7 +261,11 @@
         "Design Systems & Component Libraries",
         "Design-to-Code Implementation"
       ],
-      "pricing": { "basic": "$350", "standard": "$800", "premium": "$1,500" }
+      "pricing": {
+        "basic": "$350",
+        "standard": "$800",
+        "premium": "$1,500"
+      }
     },
     {
       "id": "srv-3",
@@ -259,7 +277,11 @@
         "MongoDB & Cloud Database Modeling",
         "Vercel / Cloud Deployment & CI/CD"
       ],
-      "pricing": { "basic": "$400", "standard": "$950", "premium": "$1,800" }
+      "pricing": {
+        "basic": "$400",
+        "standard": "$950",
+        "premium": "$1,800"
+      }
     }
   ],
   "appointments": [],

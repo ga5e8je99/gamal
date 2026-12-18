@@ -11,7 +11,6 @@ export const ORDER = [
   "sky-3d-weather",
   "pizzahouse-delivery",
   "jobmatch-ai-resume",
-  "event-reservation-dashboard",
   "attendance",
   "bookstore-platform",
 ];
@@ -50,8 +49,6 @@ export const BLURBS = {
       "Pizza ordering and delivery: topping customisation, a cart that survives reloads, fast checkout.",
     "jobmatch-ai-resume":
       "A resume analyser that scores a CV against ATS criteria and exports an ATS-friendly PDF.",
-    "event-reservation-dashboard":
-      "Event ticketing dashboard: quota tracking, QR check-in and revenue analytics.",
     "bookstore-platform":
       "Bookstore demo: 36-book catalogue, bag, JWT accounts, and a checkout that saves the order.",
     "shifa-clinic":
@@ -72,8 +69,6 @@ export const BLURBS = {
       "تطبيق طلب وتوصيل بيتزا: تخصيص المكونات، وسلة تبقى بعد إعادة التحميل، وإتمام طلب سريع.",
     "jobmatch-ai-resume":
       "أداة تحلل السيرة الذاتية مقابل معايير ATS وتصدر نسخة PDF متوافقة معها.",
-    "event-reservation-dashboard":
-      "لوحة إدارة تذاكر الفعاليات: تتبع الحصص، وتسجيل حضور بـ QR، وتحليلات الإيرادات.",
     "bookstore-platform":
       "متجر كتب تجريبي: 36 كتابًا، وسلة، وحسابات JWT، وإتمام طلب يحفظ الطلب في قاعدة البيانات.",
     "shifa-clinic":

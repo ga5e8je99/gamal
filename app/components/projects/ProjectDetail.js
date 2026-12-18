@@ -22,7 +22,6 @@ const SOFT_COVERS = new Set([
   "/projectImage/pizza.webp",
   "/projectImage/jobMatch.webp",
   "/projectImage/bookstore.webp",
-  "/projectImage/neo.webp",
 ]);
 
 // Measured, not guessed: mean luminance of each capture's bottom corner.
@@ -31,7 +30,6 @@ const LIGHT_COVERS = new Set([
   "/projectImage/attendance.webp",
   "/projectImage/masar-erp.webp",
   "/projectImage/bookstore.webp",
-  "/projectImage/neo.webp",
 ]);
 
 function coverClassFor(project) {
