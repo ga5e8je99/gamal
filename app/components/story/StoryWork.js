@@ -212,12 +212,16 @@ export default function StoryWork() {
                         ) : null}
                         <p className="s-card__stack">{project.technologies.slice(0, 5).join(" · ")}</p>
                         <div className="s-card__links">
-                          <a href={project.liveLink} target="_blank" rel="noopener">
-                            {copy.work.live} ↗
-                          </a>
-                          <a href={project.githubLink} target="_blank" rel="noopener">
-                            {copy.work.code} ↗
-                          </a>
+                          {project.liveLink ? (
+                            <a href={project.liveLink} target="_blank" rel="noopener">
+                              {copy.work.live} ↗
+                            </a>
+                          ) : null}
+                          {project.githubLink ? (
+                            <a href={project.githubLink} target="_blank" rel="noopener">
+                              {copy.work.code} ↗
+                            </a>
+                          ) : null}
                           <Link href={`/projects/${project.slug || project.id}`}>{copy.work.case} →</Link>
                         </div>
                       </div>
