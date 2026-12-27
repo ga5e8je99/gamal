@@ -1,10 +1,11 @@
 // Copy for the narrative (story) home page. Both languages, same facts as the
 // quiet site: two years, 20+ projects, six case studies, no unverified numbers.
 
-// Nine case studies: the platforms first, then the product builds, then the
+// Ten case studies: the platforms first, then the product builds, then the
 // demos and tools. New work slots in by weight rather than by date.
 export const ORDER = [
   "masar-erp",
+  "masar-purchase-approval",
   "shifa-clinic",
   "nilenites",
   "tailor",
@@ -43,6 +44,8 @@ export const BLURBS = {
   en: {
     "masar-erp":
       "Multi-tenant ERP with double-entry accounting, inventory under row-level locking, and executive analytics.",
+    "masar-purchase-approval":
+      "Purchase requisitions with a configurable approval matrix, then a request for quotation with the same lines.",
     "sky-3d-weather":
       "A 3D globe for world weather with live forecasts, built on Three.js and the OpenWeather API.",
     "pizzahouse-delivery":
@@ -63,6 +66,8 @@ export const BLURBS = {
   ar: {
     "masar-erp":
       "نظام ERP متعدد المستأجرين: دفتر أستاذ مزدوج، ومخزون بأقفال تزامن، ولوحات تحليلات تنفيذية.",
+    "masar-purchase-approval":
+      "طلبات شراء بمصفوفة موافقات قابلة للتهيئة، ثم طلب عرض سعر بنفس البنود.",
     "sky-3d-weather":
       "كرة أرضية ثلاثية الأبعاد لطقس العالم مع توقعات فورية، مبنية على Three.js و OpenWeather.",
     "pizzahouse-delivery":
@@ -122,10 +127,10 @@ export const STORY = {
     ],
     work: {
       eyebrow: "01 — Selected work",
-      bandSmall: "nine projects,",
+      bandSmall: "ten projects,",
       bandBig: "BUILT END TO END",
       title: "Live, or with the code open",
-      lead: "A clinic, an ERP, a travel booking platform, a tailor's store, a weather globe, and more. Nine things I designed, built and shipped.",
+      lead: "A clinic, an ERP, a travel booking platform, a tailor's store, a weather globe, and more. Ten things I designed, built and shipped.",
       live: "Live",
       code: "Code",
       case: "Case study",
@@ -262,10 +267,10 @@ export const STORY = {
     ],
     work: {
       eyebrow: "01 — أعمال مختارة",
-      bandSmall: "تسعة مشاريع،",
+      bandSmall: "عشرة مشاريع،",
       bandBig: "مبنية من أولها لآخرها",
       title: "حية، أو بكودها مفتوح",
-      lead: "عيادة، ونظام ERP، ومنصة حجوزات سفر، ومتجر بدلات، وكرة طقس، وغيرها. تسعة أشياء صممتها وبنيتها وأطلقتها.",
+      lead: "عيادة، ونظام ERP، ومنصة حجوزات سفر، ومتجر بدلات، وكرة طقس، وغيرها. عشرة أشياء صممتها وبنيتها وأطلقتها.",
       live: "معاينة حية",
       code: "الكود",
       case: "تفاصيل المشروع",
