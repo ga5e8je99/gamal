@@ -165,7 +165,7 @@ export const STORY = {
           org: "Self-employed",
           line:
             "Client and product work. Lead architect of Masar ERP, a multi-tenant ERP platform, Jun – Nov 2026.",
-          period: "",
+          period: "Dec 2024 – Present",
           place: "Remote",
         },
         {
@@ -305,7 +305,7 @@ export const STORY = {
           org: "عمل حر",
           line:
             "أعمال لعملاء ومنتجات. المهندس المعماري الرئيسي لنظام Masar ERP، منصة ERP متعددة المستأجرين، يونيو – نوفمبر 2026.",
-          period: "",
+          period: "ديسمبر 2024 – الآن",
           place: "عن بُعد",
         },
         {
