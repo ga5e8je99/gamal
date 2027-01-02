@@ -161,7 +161,7 @@ export default function Hero() {
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-800/80 max-w-lg">
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">3+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">2</div>
                 <div className="text-xs text-gray-400 mt-0.5">{isArabic ? "سنوات خبرة" : "Years Experience"}</div>
               </div>
               <div>
