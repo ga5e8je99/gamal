@@ -9,7 +9,7 @@ const CONTENT = {
       {
         title: "Independent / Freelance Full-Stack Developer",
         org: "Self-employed",
-        when: "Nov 2022 – Present",
+        when: "Dec 2024 – Present",
         note: "Client and product work. Lead architect of Masar ERP, a multi-tenant ERP platform, Jun – Nov 2026.",
       },
       {
@@ -33,7 +33,7 @@ const CONTENT = {
       {
         title: "مطور متكامل مستقل",
         org: "عمل حر",
-        when: "نوفمبر 2022 – الآن",
+        when: "ديسمبر 2024 – الآن",
         note: "أعمال لعملاء ومنتجات. المهندس المعماري الرئيسي لنظام Masar ERP، منصة ERP متعددة المستأجرين، يونيو – نوفمبر 2026.",
       },
       {
