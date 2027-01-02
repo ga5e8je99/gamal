@@ -231,7 +231,7 @@ export default function AboutMe() {
               <div className="grid grid-cols-2 gap-4 pt-4">
                 <div className="flex items-center gap-3">
                   <FiCheckCircle className="text-teal-400" />
-                  <span className="text-gray-300">{profile.yearsExperience || "3+"} {dict.about.yearsExp}</span>
+                  <span className="text-gray-300">{profile.yearsExperience || "2"} {dict.about.yearsExp}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <FiCheckCircle className="text-teal-400" />
