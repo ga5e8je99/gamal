@@ -21,7 +21,7 @@ export default function ExperienceEducation() {
       type: "enterprise",
       title: language === "ar" ? "مهندس معمارية برمجية ومطور متكامل — Masar ERP" : "Lead Full-Stack Architect — Masar ERP",
       company: language === "ar" ? "نظام مسار للمؤسسات والشركات" : "Masar Enterprise Platform",
-      period: "2024 - Present",
+      period: "Jun 2026 - Nov 2026",
       location: language === "ar" ? "عن بعد" : "Remote",
       description: language === "ar" 
         ? "تصميم وبناء نظام ERP متكامل يشمل شجرة حسابات مزدوجة، قيود يومية، تتبع مستودعات بأقفال تزامن فورية (ACID Concurrency Locks)، فوترة إلكترونية متوافقة مع ZATCA المرحلة الثانية، ولوحات قياس أداء فورية."
@@ -45,7 +45,7 @@ export default function ExperienceEducation() {
       type: "freelancer",
       title: "Freelance Full Stack Web Developer",
       company: "Self-Employed",
-      period: "2020 - Present",
+      period: "Dec 2024 - Present",
       location: "Remote",
       description: "Working with clients worldwide to build modern web applications. Specializing in full‑stack development with a focus on performance, scalability, and responsive design.",
       skills: ["React", "Next.js", "Node.js", "TypeScript", "Tailwind CSS", "MongoDB"],
@@ -328,7 +328,7 @@ export default function ExperienceEducation() {
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             <div className="text-center p-6 bg-linear-to-b from-gray-900/30 to-transparent border border-gray-800 rounded-xl">
               <div className="text-3xl font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-cyan-500 mb-2">
-                5+
+                2
               </div>
               <div className="text-gray-400">Years Experience</div>
             </div>
